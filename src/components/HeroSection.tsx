@@ -9,6 +9,8 @@ import type { CmsEntries } from '../cms/content.gen';
 
 type Slide = CmsEntries['home.hero.slides'][number];
 
+const HERO_IMAGES = ['/hero-fresh-bag.jpg', '/hero-flatlay-produce.jpg'] as const;
+
 const SecondaryIcon: React.FC<{ icon: Slide['secondaryIcon']; size: 'sm' | 'md' }> = ({ icon, size }) => {
   const box = size === 'sm' ? 'w-5 h-5' : 'w-8 h-8 bg-white shadow-sm border border-stone-200/80 group-hover:scale-108 transition-all';
   const glyph = size === 'sm' ? 'w-2.5 h-2.5' : 'w-3.5 h-3.5';
@@ -142,9 +144,9 @@ export const HeroSection: React.FC = () => {
               </div>
               <div className="w-full relative rounded-2xl overflow-hidden bg-white border border-stone-200/90 shadow-md mb-4 aspect-[4/3] flex items-center justify-center">
                 <img
-                  src="/hero-fresh-bag.jpg"
-                  alt={active.image.alt || 'Fresh organic produce bag'}
-                  className="w-full h-full object-cover object-right"
+                  src={HERO_IMAGES[currentSlide % HERO_IMAGES.length]}
+                  alt={active.image.alt || 'Fresh organic produce'}
+                  className="w-full h-full object-cover object-center"
                   width={400}
                   height={300}
                 />
@@ -184,13 +186,13 @@ export const HeroSection: React.FC = () => {
               className="absolute inset-0 w-full h-full"
             >
               <img
-                src="/hero-fresh-bag.jpg"
-                alt={idx === currentSlide ? (slide.image.alt || 'Fresh organic produce bag') : ''}
-                className="w-full h-full object-cover object-[78%_bottom]"
+                src={HERO_IMAGES[idx % HERO_IMAGES.length]}
+                alt={idx === currentSlide ? (slide.image.alt || 'Fresh organic produce') : ''}
+                className={`w-full h-full object-cover ${idx % 2 === 0 ? 'object-[78%_bottom]' : 'object-center'}`}
               />
             </motion.div>
           ))}
-          <div className="absolute inset-0 bg-gradient-to-r from-black/20 via-transparent to-transparent pointer-events-none" />
+          <div className="absolute inset-0 bg-gradient-to-r from-black/30 via-black/10 via-40% to-transparent pointer-events-none" />
         </div>
 
         {count > 1 && (
