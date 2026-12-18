@@ -1,7 +1,8 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { motion, AnimatePresence, type Variants } from 'framer-motion';
-import { X, Search, SlidersHorizontal, ChevronRight, Leaf, Tag, RotateCcw, ArrowUpDown } from 'lucide-react';
+import { X, Search, SlidersHorizontal, ChevronRight, Leaf, Tag, RotateCcw, ArrowUpDown, LayoutGrid } from 'lucide-react';
 import { ProductCard } from './ProductCard';
+import { soundEffects } from '../utils/soundEffects';
 import { ProductCardSkeleton } from './ProductShelf';
 import { useNavigation } from '../context/NavigationContext';
 import { backdropVariants, MOTION_DURATIONS, MOTION_EASINGS } from '../motion';
@@ -48,6 +49,26 @@ export const ShopCataloguePage: React.FC<ShopCataloguePageProps> = ({ onQuickVie
     selectedBrands, setSelectedBrands, resetFilters, goToHome,
   } = nav;
   const [isMobileFilterOpen, setIsMobileFilterOpen] = useState(false);
+  const [gridCols, setGridCols] = useState<2 | 3 | 4>(() => {
+    try {
+      const saved = Number(localStorage.getItem('varam_shop_grid_cols'));
+      if (saved === 2 || saved === 3 || saved === 4) return saved;
+    } catch { /* ignore */ }
+    return 3;
+  });
+  const handleGridColsChange = (cols: 2 | 3 | 4) => {
+    setGridCols(cols);
+    soundEffects.playTap();
+    try {
+      localStorage.setItem('varam_shop_grid_cols', String(cols));
+    } catch { /* ignore */ }
+  };
+  const gridClass =
+    gridCols === 2
+      ? 'grid grid-cols-2 gap-3.5 sm:gap-5'
+      : gridCols === 4
+        ? 'grid grid-cols-2 md:grid-cols-4 gap-3.5 sm:gap-5'
+        : 'grid grid-cols-2 md:grid-cols-3 gap-3.5 sm:gap-5';
   const [minRating, setMinRating] = useState<number>(0);
   const [searchDraft, setSearchDraft] = useState(searchQuery);
   const { data: categories = [] } = useCategories();
@@ -238,10 +259,10 @@ export const ShopCataloguePage: React.FC<ShopCataloguePageProps> = ({ onQuickVie
                   type="button"
                   onClick={() => setSelectedCategory(cat.slug)}
                   aria-pressed={isSelected}
-                  className={`w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-semibold transition-colors cursor-pointer ${isSelected ? 'bg-[#18181B] text-[#F5D103]' : 'text-[#18181B] hover:bg-amber-100'}`}
+                  className={`w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-semibold transition-colors cursor-pointer ${isSelected ? 'bg-[#F5D103] text-[#18181B] font-bold shadow-2xs' : 'text-[#18181B] hover:bg-amber-100'}`}
                 >
                   <span>{cat.name}</span>
-                  <span className={`text-[11px] ${isSelected ? 'text-[#F5D103]' : 'text-stone-400'}`}>{cat.productCount}</span>
+                  <span className={`text-[11px] ${isSelected ? 'text-[#18181B]/75' : 'text-stone-400'}`}>{cat.productCount}</span>
                 </button>
               );
             })}
@@ -348,7 +369,7 @@ export const ShopCataloguePage: React.FC<ShopCataloguePageProps> = ({ onQuickVie
                       type="button"
                       onClick={() => setSelectedCategory(cat.slug)}
                       aria-pressed={isSelected}
-                      className={`px-3.5 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap transition-all cursor-pointer ${isSelected ? 'bg-[#18181B] text-[#F5D103] shadow-xs' : 'bg-white text-[#18181B] border border-stone-200 hover:bg-stone-50'}`}
+                      className={`px-3.5 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap transition-all cursor-pointer ${isSelected ? 'bg-[#F5D103] text-[#18181B] shadow-xs' : 'bg-white text-[#18181B] border border-stone-200 hover:bg-stone-50'}`}
                     >
                       {cat.slug === 'all' ? cms.t('shop.header.all_tab', { count: cat.productCount }) : cms.t('shop.header.category_tab', { name: cat.name, count: cat.productCount })}
                     </button>
@@ -382,7 +403,7 @@ export const ShopCataloguePage: React.FC<ShopCataloguePageProps> = ({ onQuickVie
                 >
                   <SlidersHorizontal className="w-3.5 h-3.5 text-[#18181B]" />
                   <span>{cms.t('shop.filters.mobile_button')}</span>
-                  {activeFiltersCount > 0 && <span className="w-4 h-4 rounded-full bg-[#18181B] text-[#F5D103] text-[10px] font-bold flex items-center justify-center">{activeFiltersCount}</span>}
+                  {activeFiltersCount > 0 && <span className="w-4 h-4 rounded-full bg-[#F5D103] text-[#18181B] text-[10px] font-bold flex items-center justify-center">{activeFiltersCount}</span>}
                 </button>
                 <div className="flex items-center gap-2">
                   <span className="hidden sm:inline text-xs text-stone-500 font-medium">{cms.t('shop.toolbar.sort_label')}</span>
@@ -397,6 +418,26 @@ export const ShopCataloguePage: React.FC<ShopCataloguePageProps> = ({ onQuickVie
                     </select>
                     <ArrowUpDown className="w-3.5 h-3.5 text-stone-500 absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                   </div>
+                </div>
+                <div className="hidden md:flex items-center gap-1 bg-stone-50 border border-stone-200 rounded-xl p-1" role="group" aria-label="Grid layout columns">
+                  <LayoutGrid className="w-3.5 h-3.5 text-stone-400 mx-1.5" aria-hidden="true" />
+                  {([2, 3, 4] as const).map((cols) => (
+                    <button
+                      key={cols}
+                      type="button"
+                      onClick={() => handleGridColsChange(cols)}
+                      aria-pressed={gridCols === cols}
+                      aria-label={`${cols} columns`}
+                      title={`${cols} columns`}
+                      className={`w-7 h-7 rounded-lg text-xs font-bold transition-all cursor-pointer flex items-center justify-center ${
+                        gridCols === cols
+                          ? 'bg-[#F5D103] text-[#18181B] shadow-2xs'
+                          : 'text-stone-500 hover:text-[#18181B] hover:bg-white'
+                      }`}
+                    >
+                      {cols}
+                    </button>
+                  ))}
                 </div>
               </div>
             </div>
@@ -428,14 +469,14 @@ export const ShopCataloguePage: React.FC<ShopCataloguePageProps> = ({ onQuickVie
             </div>
 
             {query.isLoading ? (
-              <div className="grid grid-cols-2 md:grid-cols-3 gap-3.5 sm:gap-5">
-                {Array.from({ length: 6 }, (_, i) => <ProductCardSkeleton key={i} />)}
+              <div className={gridClass}>
+                {Array.from({ length: gridCols * 2 }, (_, i) => <ProductCardSkeleton key={i} />)}
               </div>
             ) : query.isError ? (
               <div className="bg-white rounded-3xl border border-stone-200/80 p-8 sm:p-14 text-center max-w-lg mx-auto shadow-xs">
                 <h3 className="font-serif-heading font-bold text-2xl text-[#18181B] mb-2">{cms.t('global.common.load_failed_title')}</h3>
                 <p className="text-xs sm:text-sm text-stone-500 mb-6">{cms.t('global.common.load_failed_body')}</p>
-                <button type="button" onClick={() => void query.refetch()} className="px-6 py-2.5 rounded-full bg-[#18181B] text-[#F5D103] text-xs font-bold cursor-pointer">{cms.t('global.common.try_again')}</button>
+                <button type="button" onClick={() => void query.refetch()} className="px-6 py-2.5 rounded-full bg-[#F5D103] hover:bg-[#E5A800] text-[#18181B] text-xs font-bold cursor-pointer">{cms.t('global.common.try_again')}</button>
               </div>
             ) : products.length === 0 ? (
               <div className="bg-white rounded-3xl border border-stone-200/80 p-8 sm:p-14 text-center max-w-lg mx-auto shadow-xs">
@@ -445,7 +486,7 @@ export const ShopCataloguePage: React.FC<ShopCataloguePageProps> = ({ onQuickVie
                 <h3 className="font-serif-heading font-bold text-2xl text-[#18181B] mb-2">{cms.t('shop.results.empty_title')}</h3>
                 <p className="text-xs sm:text-sm text-stone-500 mb-6">{cms.t('shop.results.empty_text')}</p>
                 <div className="flex flex-wrap items-center justify-center gap-3">
-                  <button type="button" onClick={reset} className="px-6 py-2.5 rounded-full bg-[#18181B] text-[#F5D103] text-xs font-bold hover:bg-[#E5A800] hover:text-[#18181B] transition-colors cursor-pointer">{cms.t('shop.results.empty_reset')}</button>
+                  <button type="button" onClick={reset} className="px-6 py-2.5 rounded-full bg-[#F5D103] text-[#18181B] text-xs font-bold hover:bg-[#E5A800] transition-colors cursor-pointer">{cms.t('shop.results.empty_reset')}</button>
                   <button type="button" onClick={() => setSelectedCategory('all')} className="px-6 py-2.5 rounded-full bg-stone-100 text-[#18181B] text-xs font-bold hover:bg-stone-200 transition-colors cursor-pointer">{cms.t('shop.results.empty_browse')}</button>
                 </div>
               </div>
@@ -459,7 +500,7 @@ export const ShopCataloguePage: React.FC<ShopCataloguePageProps> = ({ onQuickVie
                     animate="visible"
                     exit="exit"
                     style={{ perspective: 1200 }}
-                    className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-3 gap-3.5 sm:gap-5"
+                    className={gridClass}
                   >
                     {products.map((product) => (
                       <motion.div key={product.id} variants={pageOpeningCardVariants} className="h-full will-change-transform">
@@ -519,7 +560,7 @@ export const ShopCataloguePage: React.FC<ShopCataloguePageProps> = ({ onQuickVie
                         key={cat.slug}
                         type="button"
                         onClick={() => setSelectedCategory(cat.slug)}
-                        className={`px-3 py-1.5 rounded-full text-xs font-semibold cursor-pointer ${selectedCategory === cat.slug ? 'bg-[#18181B] text-[#F5D103]' : 'bg-stone-100 text-[#18181B]'}`}
+                        className={`px-3 py-1.5 rounded-full text-xs font-semibold cursor-pointer ${selectedCategory === cat.slug ? 'bg-[#F5D103] text-[#18181B] font-bold' : 'bg-stone-100 text-[#18181B]'}`}
                       >
                         {cat.name}
                       </button>
@@ -561,7 +602,7 @@ export const ShopCataloguePage: React.FC<ShopCataloguePageProps> = ({ onQuickVie
               </div>
               <div className="p-4 border-t border-stone-100 bg-stone-50 flex items-center gap-3">
                 <button type="button" onClick={reset} className="flex-1 py-3 rounded-xl border border-stone-300 text-xs font-bold text-[#18181B] hover:bg-stone-100 cursor-pointer text-center">{cms.t('shop.filters.mobile_reset')}</button>
-                <button type="button" onClick={() => setIsMobileFilterOpen(false)} className="flex-[2] py-3 rounded-xl bg-[#18181B] text-[#F5D103] text-xs font-bold shadow-md hover:bg-[#E5A800] hover:text-[#18181B] cursor-pointer text-center">
+                <button type="button" onClick={() => setIsMobileFilterOpen(false)} className="flex-[2] py-3 rounded-xl bg-[#F5D103] text-[#18181B] text-xs font-bold shadow-md hover:bg-[#E5A800] cursor-pointer text-center">
                   {cms.t('shop.filters.mobile_show', { count: total })}
                 </button>
               </div>

@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useCallback, useRef } from 'react';
-import { ArrowRight, Play, ChevronLeft, ChevronRight, BookOpen, Tag, Sparkles } from 'lucide-react';
+import { ArrowRight, Play, ChevronLeft, ChevronRight, BookOpen, Tag } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { VideoModal } from './VideoModal';
 import { useNavigation } from '../context/NavigationContext';
@@ -79,7 +79,7 @@ export const HeroSection: React.FC = () => {
           className={
             variant === 'mobile'
               ? `transition-all duration-300 rounded-full cursor-pointer ${isActive ? 'w-7 h-1.5 bg-[#18181B]' : 'w-2 h-1.5 bg-stone-300 hover:bg-stone-400'}`
-              : `relative rounded-full transition-all duration-300 cursor-pointer overflow-hidden ${isActive ? 'w-8 h-2 bg-[#18181B] shadow-sm' : 'w-2 h-2 bg-stone-300 hover:bg-stone-500'}`
+              : `relative rounded-full transition-all duration-300 cursor-pointer overflow-hidden ${isActive ? 'w-8 h-2 bg-white shadow-sm' : 'w-2 h-2 bg-white/45 hover:bg-white/75'}`
           }
         >
           {variant === 'desktop' && isActive && !isPaused && autoplayMs > 0 && (
@@ -113,12 +113,6 @@ export const HeroSection: React.FC = () => {
               transition={{ duration: 0.35, ease: 'easeOut' }}
               className="w-full"
             >
-              {active.badge && (
-                <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#F5D103]/20 text-[#18181B] border border-[#F5D103]/40 text-[11px] font-bold tracking-wider uppercase mb-3">
-                  <Sparkles className="w-3 h-3 text-[#B45309] fill-[#F5D103]" />
-                  <span>{active.badge}</span>
-                </div>
-              )}
               <h1 className="text-3xl sm:text-4xl font-extrabold text-[#18181B] leading-[1.08] tracking-tight mb-3">
                 <span className="block">{active.title}</span>
                 <span className="block text-[#18181B]">{active.titleLine2}</span>
@@ -147,11 +141,10 @@ export const HeroSection: React.FC = () => {
                 )}
               </div>
               <div className="w-full relative rounded-2xl overflow-hidden bg-white border border-stone-200/90 shadow-md mb-4 aspect-[4/3] flex items-center justify-center">
-                {/* Mobile layout always uses the slide's mobile picture */}
                 <img
-                  src={active.image.mobile ?? active.image.desktop ?? undefined}
-                  alt={active.image.alt}
-                  className="w-full h-full object-cover object-center"
+                  src="/hero-fresh-bag.jpg"
+                  alt={active.image.alt || 'Fresh organic produce bag'}
+                  className="w-full h-full object-cover object-right"
                   width={400}
                   height={300}
                 />
@@ -162,12 +155,12 @@ export const HeroSection: React.FC = () => {
           {count > 1 && <div className="flex items-center justify-center gap-1.5 w-full mb-6">{dots('mobile')}</div>}
 
           {highlights.length > 0 && (
-            <div className="w-full bg-white rounded-2xl border border-stone-200/80 p-3 shadow-2xs grid grid-cols-4 divide-x divide-stone-100 text-center" style={{ gridTemplateColumns: `repeat(${highlights.length}, minmax(0, 1fr))` }}>
+            <div className="w-full bg-white rounded-2xl border border-stone-200/80 p-3.5 shadow-2xs grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-0 sm:divide-x sm:divide-stone-100 text-center">
               {highlights.map((h, i) => (
-                <div key={i} className="flex flex-col items-center px-1">
+                <div key={i} className="flex flex-col items-center px-2">
                   <CmsIcon name={h.icon} className="w-4 h-4 text-[#B45309] mb-1" />
-                  <span className="text-[10px] font-bold text-[#18181B] leading-tight">{h.title}</span>
-                  <span className="text-[8.5px] text-[#737A72]">{h.subtitle}</span>
+                  <span className="text-[11px] font-bold text-[#18181B] leading-tight">{h.title}</span>
+                  <span className="text-[10px] text-[#737A72] mt-0.5">{h.subtitle}</span>
                 </div>
               ))}
             </div>
@@ -179,9 +172,9 @@ export const HeroSection: React.FC = () => {
       <section
         onMouseEnter={() => setIsPaused(true)}
         onMouseLeave={() => setIsPaused(false)}
-        className="hidden md:flex relative w-full h-[calc(100vh-80px)] min-h-[620px] max-h-[840px] lg:min-h-[680px] lg:max-h-[880px] flex-col overflow-hidden bg-white select-none group/hero"
+        className="gsap-hero-section hidden md:flex relative w-full h-[calc(100vh-96px)] min-h-[540px] max-h-[780px] lg:min-h-[600px] lg:max-h-[840px] flex-col overflow-hidden bg-[#426E35] select-none group/hero"
       >
-        <div className="absolute inset-0 w-full h-full pointer-events-none z-0">
+        <div className="gsap-hero-bg absolute inset-0 w-full h-full pointer-events-none z-0 will-change-transform">
           {slides.map((slide, idx) => (
             <motion.div
               key={`${slide.title}-${idx}`}
@@ -191,13 +184,13 @@ export const HeroSection: React.FC = () => {
               className="absolute inset-0 w-full h-full"
             >
               <img
-                src={slide.image.desktop ?? slide.image.mobile ?? undefined}
-                alt={idx === currentSlide ? slide.image.alt : ''}
-                className="w-full h-full object-cover object-[82%_center]"
+                src="/hero-fresh-bag.jpg"
+                alt={idx === currentSlide ? (slide.image.alt || 'Fresh organic produce bag') : ''}
+                className="w-full h-full object-cover object-[78%_bottom]"
               />
             </motion.div>
           ))}
-          <div className="absolute inset-0 bg-gradient-to-r from-white/50 via-white/15 via-32% to-transparent pointer-events-none" />
+          <div className="absolute inset-0 bg-gradient-to-r from-black/20 via-transparent to-transparent pointer-events-none" />
         </div>
 
         {count > 1 && (
@@ -222,7 +215,7 @@ export const HeroSection: React.FC = () => {
         )}
 
         <div className="w-full px-4 sm:px-6 lg:px-8 xl:px-10 2xl:px-12 relative z-10 flex-1 flex items-center">
-          <div className="w-full pl-12 lg:pl-16 xl:pl-20">
+          <div className="w-full pl-2 md:pl-8 lg:pl-12">
             <AnimatePresence mode="wait">
               <motion.div
                 key={currentSlide}
@@ -232,17 +225,11 @@ export const HeroSection: React.FC = () => {
                 transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
                 className="max-w-md lg:max-w-xl flex flex-col items-start"
               >
-                {active.badge && (
-                  <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#F5D103]/20 text-[#18181B] border border-[#F5D103]/40 text-xs font-bold tracking-wider uppercase mb-4 shadow-2xs">
-                    <Sparkles className="w-3.5 h-3.5 text-[#B45309] fill-[#F5D103]" />
-                    <span>{active.badge}</span>
-                  </div>
-                )}
-                <h1 className="text-5xl sm:text-6xl lg:text-[72px] xl:text-[78px] font-extrabold tracking-tight text-[#18181B] leading-[1.02] mb-5">
+                <h1 className="text-5xl sm:text-6xl lg:text-[72px] xl:text-[78px] font-extrabold tracking-tight text-white leading-[1.02] mb-5">
                   <span className="block">{active.title}</span>
-                  <span className="block text-[#18181B]">{active.titleLine2}</span>
+                  <span className="block text-white">{active.titleLine2}</span>
                 </h1>
-                <p className="text-sm lg:text-base text-stone-600 leading-relaxed mb-7 font-normal max-w-md">{active.description}</p>
+                <p className="text-sm lg:text-base text-white/90 leading-relaxed mb-7 font-normal max-w-md">{active.description}</p>
                 <div className="flex items-center gap-4 mb-2">
                   {active.primary.label && (
                     <button
@@ -258,7 +245,7 @@ export const HeroSection: React.FC = () => {
                     <button
                       type="button"
                       onClick={() => follow(active.secondary.href)}
-                      className="inline-flex items-center gap-2.5 text-sm font-bold text-[#18181B] hover:text-[#B45309] cursor-pointer group transition-colors py-1"
+                      className="inline-flex items-center gap-2.5 text-sm font-bold text-white hover:text-[#F5D103] cursor-pointer group transition-colors py-1"
                     >
                       <SecondaryIcon icon={active.secondaryIcon} size="md" />
                       <span>{active.secondary.label}</span>

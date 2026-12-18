@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { Sprout, ShieldCheck, ArrowRight, MapPin, Mail, Phone, Clock } from 'lucide-react';
 import { useCart } from '../context/CartContext';
 import { useNavigation } from '../context/NavigationContext';
-import { Link000, Link001 } from './ui/skiper40';
+import { Link000 } from './ui/skiper40';
 import { useCms } from '../cms/CmsProvider';
 import { CmsImg, Picture } from '../cms/components';
 import { CmsIcon } from '../cms/icons';
@@ -87,7 +87,6 @@ export const Footer: React.FC = () => {
   ].map((c) => ({ ...c, links: c.links.filter((l) => isLive(l.href)) }));
   const socials = cms.get('global.footer_main.socials').filter((s) => s.href.trim());
   const legal = cms.get('global.footer_bottom.legal_links').filter((l) => isLive(l.href));
-  const staff = cms.link('global.footer_bottom.staff_link');
   const hours = cms.get('global.footer_main.hours');
 
   return (
@@ -244,21 +243,6 @@ export const Footer: React.FC = () => {
                 <FooterLink href={l.href} className="hover:text-[#B45309] transition-colors">{l.label}</FooterLink>
               </React.Fragment>
             ))}
-            {staff.label && (
-              <>
-                {legal.length > 0 && <span className="text-stone-300">|</span>}
-                <Link001
-                  href={staff.href}
-                  onClick={(e) => {
-                    e.preventDefault();
-                    navigateHref(staff.href);
-                  }}
-                  className="text-[#B45309] hover:text-[#D97706] font-medium transition-colors"
-                >
-                  {staff.label}
-                </Link001>
-              </>
-            )}
           </div>
 
           <div className="flex items-center gap-1.5 sm:gap-2 flex-wrap justify-center" aria-label={cms.t('global.footer_bottom.payments_aria')}>

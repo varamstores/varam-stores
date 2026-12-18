@@ -66,14 +66,12 @@
 /* NATIVE HARDWARE-ACCELERATED SMOOTH SCROLLING                              */
 /* ========================================================================= */
 html {
-  scroll-behavior: smooth;
-  overflow-x: hidden;
-  overflow-y: auto;
+  scroll-behavior: auto;
+  overflow-x: clip;
 }
 
 body {
-  overflow-x: hidden;
-  overflow-y: visible;
+  overflow-x: clip;
 }
 
 /* ========================================================================= */
@@ -192,24 +190,25 @@ b {
 
 /* 2. Magnetic/Elevation Card Hover */
 .card-hover-elevate {
-  transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.35s ease, border-color 0.35s ease;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease;
   will-change: transform, box-shadow;
 }
 
 .card-hover-elevate:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 16px 32px -8px rgba(5, 48, 137, 0.12);
-  border-color: rgba(5, 48, 137, 0.25);
+  transform: translateY(-6px);
+  box-shadow: 0 18px 34px -10px rgba(24, 24, 27, 0.12), 0 6px 14px -6px rgba(245, 209, 3, 0.18);
+  border-color: rgba(245, 209, 3, 0.7);
 }
 
 /* 3. Image Smooth Zoom on Card Hover */
 .img-zoom-hover {
-  transition: transform 0.65s cubic-bezier(0.2, 0.8, 0.2, 1);
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
   will-change: transform;
 }
 
-.group:hover .img-zoom-hover {
-  transform: scale(1.06);
+.group:hover .img-zoom-hover,
+.card-hover-elevate:hover .img-zoom-hover {
+  transform: scale(1.07);
 }
 
 /* 4. Button Magnetic Spring Pulse */
@@ -244,12 +243,14 @@ b {
 }
 
 /* Hide scrollbar while preserving scroll functionality */
-.scrollbar-none {
+.scrollbar-none,
+.no-scrollbar {
   -ms-overflow-style: none;
   scrollbar-width: none;
 }
 
-.scrollbar-none::-webkit-scrollbar {
+.scrollbar-none::-webkit-scrollbar,
+.no-scrollbar::-webkit-scrollbar {
   display: none;
 }
 

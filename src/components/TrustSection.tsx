@@ -14,7 +14,8 @@ export const TrustSection: React.FC = () => {
   const { data: reviews = [] } = useFeaturedReviews(12);
   const { data: summary } = useReviewSummary();
   if (!reviews.length) return null;
-  const doubled = [...reviews, ...reviews];
+  const baseSet = reviews.length >= 6 ? reviews : Array.from({ length: Math.ceil(6 / reviews.length) }, () => reviews).flat();
+  const doubled = [...baseSet, ...baseSet];
   const assurances = cms.get('home.testimonials.assurances');
 
   const scroll = (direction: 'left' | 'right') => scrollContainerRef.current?.scrollBy({ left: direction === 'left' ? -380 : 380, behavior: 'smooth' });
@@ -22,7 +23,7 @@ export const TrustSection: React.FC = () => {
   return (
     <section aria-label={cms.t('home.testimonials.title')} className="py-16 sm:py-24 bg-white border-b border-stone-200 overflow-hidden">
       <div className="w-full px-4 sm:px-6 lg:px-8 xl:px-10 2xl:px-12">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 sm:mb-14">
+        <div className="gsap-section-header flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 sm:mb-14">
           <div className="max-w-2xl">
             <div className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.18em] text-[#B45309] mb-2.5">
               <CheckCircle className="w-3.5 h-3.5 text-[#B45309]" />
@@ -64,11 +65,11 @@ export const TrustSection: React.FC = () => {
       <div ref={scrollContainerRef} className="relative w-full overflow-x-auto no-scrollbar group-testimonials select-none">
         <div className="absolute left-0 top-0 bottom-0 w-12 sm:w-28 z-10 pointer-events-none bg-gradient-to-r from-white via-white/85 to-transparent" aria-hidden="true" />
         <div className="absolute right-0 top-0 bottom-0 w-12 sm:w-28 z-10 pointer-events-none bg-gradient-to-l from-white via-white/85 to-transparent" aria-hidden="true" />
-        <div style={{ animationPlayState: isPaused ? 'paused' : undefined }} className="animate-testimonials-infinite flex items-stretch gap-5 sm:gap-6 py-4 px-4 sm:px-8">
+        <div style={{ animationPlayState: isPaused ? 'paused' : undefined }} className="animate-testimonials-infinite flex items-stretch gap-5 sm:gap-6 py-4 pr-5 sm:pr-6">
           {doubled.map((review, idx) => (
             <div
               key={`${review.id}-${idx}`}
-              aria-hidden={idx >= reviews.length ? true : undefined}
+              aria-hidden={idx >= baseSet.length ? true : undefined}
               className="w-[300px] xs:w-[340px] sm:w-[380px] md:w-[420px] shrink-0 bg-white rounded-3xl p-6 sm:p-7 border border-stone-200 shadow-2xs hover:shadow-md hover:border-[#F5D103] transition-all duration-300 flex flex-col justify-between group/card"
             >
               <div>

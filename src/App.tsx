@@ -25,8 +25,6 @@ import { CategorySection } from './components/CategorySection';
 import { PromoCardsRow } from './components/PromoCardsRow';
 import { ProductShelf } from './components/ProductShelf';
 import { FarmFreshBanner } from './components/FarmFreshBanner';
-import { WhyFreshMart } from './components/WhyFreshMart';
-import { BrandStory } from './components/BrandStory';
 import { TrustSection } from './components/TrustSection';
 
 // Pages
@@ -39,7 +37,7 @@ import { CheckoutPage } from './components/CheckoutPage';
 import { StaticPage } from './components/StaticPage';
 import { NewsletterLinkPage } from './components/NewsletterLinkPage';
 
-import { useGsapScroll } from './hooks/useGsapScroll';
+import { useGsapScroll, getLenis } from './hooks/useGsapScroll';
 import { useCms } from './cms/CmsProvider';
 import { CmsSection } from './cms/components';
 import { useSeo } from './cms/hooks';
@@ -64,8 +62,6 @@ const HomePage: React.FC<{ onQuickView: (p: Product) => void }> = ({ onQuickView
     farm_banner: <FarmFreshBanner />,
     most_selling: <ProductShelf shelf="most_selling" onQuickView={onQuickView} />,
     pantry: <ProductShelf shelf="pantry" onQuickView={onQuickView} eyebrowClass="text-[#18181B]" />,
-    why_us: <WhyFreshMart />,
-    brand_story: <BrandStory />,
     testimonials: <TrustSection />,
   };
   return (
@@ -79,14 +75,16 @@ const HomePage: React.FC<{ onQuickView: (p: Product) => void }> = ({ onQuickView
 };
 
 export const AppContent: React.FC = () => {
-  useGsapScroll();
   const { currentView, selectedProductId, goToProduct, goToCheckout, pageKey, subPath } = useNavigation();
+  useGsapScroll(currentView);
   const [isLocationModalOpen, setIsLocationModalOpen] = useState(false);
   const [quickView, setQuickView] = useState<Product | null>(null);
 
   useEffect(() => {
+    getLenis()?.scrollTo(0, { immediate: true });
     window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
     const timer = setTimeout(() => {
+      getLenis()?.scrollTo(0, { immediate: true });
       window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
       ScrollTrigger.refresh();
     }, 50);
