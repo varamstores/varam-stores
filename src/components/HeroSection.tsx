@@ -9,7 +9,7 @@ import type { CmsEntries } from '../cms/content.gen';
 
 type Slide = CmsEntries['home.hero.slides'][number];
 
-const HERO_IMAGES = ['/hero-fresh-bag.jpg', '/hero-flatlay-produce.jpg'] as const;
+const HERO_IMAGES = ['/hero-flatlay-produce.jpg'] as const;
 
 const SecondaryIcon: React.FC<{ icon: Slide['secondaryIcon']; size: 'sm' | 'md' }> = ({ icon, size }) => {
   const box = size === 'sm' ? 'w-5 h-5' : 'w-8 h-8 bg-white shadow-sm border border-stone-200/80 group-hover:scale-108 transition-all';
@@ -55,6 +55,7 @@ export const HeroSection: React.FC = () => {
 
   if (!count) return null;
   const active = slides[Math.min(currentSlide, count - 1)];
+  const isRightAligned = true;
 
   const follow = (href: string) => {
     if (href === '#video') setIsVideoModalOpen(true);
@@ -188,11 +189,17 @@ export const HeroSection: React.FC = () => {
               <img
                 src={HERO_IMAGES[idx % HERO_IMAGES.length]}
                 alt={idx === currentSlide ? (slide.image.alt || 'Fresh organic produce') : ''}
-                className={`w-full h-full object-cover ${idx % 2 === 0 ? 'object-[78%_bottom]' : 'object-center'}`}
+                className="w-full h-full object-cover object-center"
               />
             </motion.div>
           ))}
-          <div className="absolute inset-0 bg-gradient-to-r from-black/30 via-black/10 via-40% to-transparent pointer-events-none" />
+          <div
+            className={`absolute inset-0 pointer-events-none transition-opacity duration-500 ${
+              isRightAligned
+                ? 'bg-gradient-to-l from-black/25 via-black/5 via-40% to-transparent'
+                : 'bg-gradient-to-r from-black/30 via-black/10 via-40% to-transparent'
+            }`}
+          />
         </div>
 
         {count > 1 && (
@@ -217,7 +224,7 @@ export const HeroSection: React.FC = () => {
         )}
 
         <div className="w-full px-4 sm:px-6 lg:px-8 xl:px-10 2xl:px-12 relative z-10 flex-1 flex items-center">
-          <div className="w-full pl-2 md:pl-8 lg:pl-12">
+          <div className={`w-full flex ${isRightAligned ? 'justify-end pr-2 md:pr-8 lg:pr-12' : 'justify-start pl-2 md:pl-8 lg:pl-12'}`}>
             <AnimatePresence mode="wait">
               <motion.div
                 key={currentSlide}
@@ -225,7 +232,7 @@ export const HeroSection: React.FC = () => {
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -16 }}
                 transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
-                className="max-w-md lg:max-w-xl flex flex-col items-start"
+                className={`max-w-md lg:max-w-xl flex flex-col ${isRightAligned ? 'items-end text-right' : 'items-start text-left'}`}
               >
                 <h1 className="text-5xl sm:text-6xl lg:text-[72px] xl:text-[78px] font-extrabold tracking-tight text-white leading-[1.02] mb-5">
                   <span className="block">{active.title}</span>
