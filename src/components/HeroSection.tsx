@@ -16,13 +16,13 @@ const SecondaryIcon: React.FC<{ icon: Slide['secondaryIcon']; size: 'sm' | 'md' 
   const glyph = size === 'sm' ? 'w-2.5 h-2.5' : 'w-3.5 h-3.5';
   if (icon === 'play') {
     return (
-      <div className={`${box} rounded-full ${size === 'sm' ? 'bg-[#18181B] text-[#F5D103]' : 'text-[#18181B]'} flex items-center justify-center`}>
+      <div className={`${box} rounded-full ${size === 'sm' ? 'bg-[#18181B] text-[#F7D046]' : 'text-[#18181B]'} flex items-center justify-center`}>
         <Play className={`${glyph} fill-current ml-0.5`} />
       </div>
     );
   }
   return (
-    <div className={`${box} rounded-full ${size === 'sm' ? (icon === 'book' ? 'bg-[#F5D103]/20' : 'bg-[#F5D103]') : ''} text-[#18181B] flex items-center justify-center`}>
+    <div className={`${box} rounded-full ${size === 'sm' ? (icon === 'book' ? 'bg-[#F7D046]/20' : 'bg-[#F7D046]') : ''} text-[#18181B] flex items-center justify-center`}>
       {icon === 'book' ? <BookOpen className={glyph} /> : <Tag className={glyph} />}
     </div>
   );
@@ -91,7 +91,7 @@ export const HeroSection: React.FC = () => {
               initial={{ width: '0%' }}
               animate={{ width: '100%' }}
               transition={{ duration: autoplayMs / 1000, ease: 'linear' }}
-              className="absolute inset-y-0 left-0 bg-[#F5D103] rounded-full"
+              className="absolute inset-y-0 left-0 bg-[#F7D046] rounded-full"
             />
           )}
         </button>
@@ -126,7 +126,7 @@ export const HeroSection: React.FC = () => {
                   <button
                     type="button"
                     onClick={() => follow(active.primary.href)}
-                    className="flex-1 py-3.5 px-5 rounded-full bg-[#F5D103] hover:bg-[#E5A800] text-[#18181B] text-xs sm:text-sm font-bold flex items-center justify-center gap-2 shadow-md active:scale-98 transition-all cursor-pointer"
+                    className="flex-1 py-3.5 px-5 rounded-full bg-[#F7D046] hover:bg-[#ECC024] text-[#18181B] text-xs sm:text-sm font-bold flex items-center justify-center gap-2 shadow-md active:scale-98 transition-all cursor-pointer"
                   >
                     <span>{active.primary.label}</span>
                     <ArrowRight className="w-4 h-4 text-[#18181B]" />
@@ -244,7 +244,7 @@ export const HeroSection: React.FC = () => {
                     <button
                       type="button"
                       onClick={() => follow(active.primary.href)}
-                      className="btn-magnetic inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-[#F5D103] hover:bg-[#E5A800] text-[#18181B] text-sm font-bold shadow-md hover:shadow-lg transition-all cursor-pointer group"
+                      className="btn-magnetic inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-[#F7D046] hover:bg-[#ECC024] text-[#18181B] text-sm font-bold shadow-md hover:shadow-lg transition-all cursor-pointer group"
                     >
                       <span>{active.primary.label}</span>
                       <ArrowRight className="w-3.5 h-3.5 text-[#18181B] group-hover:translate-x-1 transition-transform" />
@@ -254,7 +254,7 @@ export const HeroSection: React.FC = () => {
                     <button
                       type="button"
                       onClick={() => follow(active.secondary.href)}
-                      className="inline-flex items-center gap-2.5 text-sm font-bold text-white hover:text-[#F5D103] cursor-pointer group transition-colors py-1"
+                      className="inline-flex items-center gap-2.5 text-sm font-bold text-white hover:text-[#F7D046] cursor-pointer group transition-colors py-1"
                     >
                       <SecondaryIcon icon={active.secondaryIcon} size="md" />
                       <span>{active.secondary.label}</span>

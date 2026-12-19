@@ -77,7 +77,7 @@ export const ShopMegaMenu: React.FC<ShopMegaMenuProps> = ({ isOpen, onClose, onS
                         onViewAllShop();
                         onClose();
                       }}
-                      className="inline-flex items-center gap-1.5 text-xs font-bold text-[#18181B] hover:bg-[#E5A800] bg-[#F5D103] px-4 py-2 rounded-full shadow-2xs transition-colors cursor-pointer shrink-0"
+                      className="inline-flex items-center gap-1.5 text-xs font-bold text-[#18181B] hover:bg-[#ECC024] bg-[#F7D046] px-4 py-2 rounded-full shadow-2xs transition-colors cursor-pointer shrink-0"
                     >
                       <span>{cms.t('global.shop_menu.view_all', { count: productCount })}</span>
                       <ArrowRight className="w-3.5 h-3.5" />
@@ -91,7 +91,7 @@ export const ShopMegaMenu: React.FC<ShopMegaMenuProps> = ({ isOpen, onClose, onS
                       key={cat.id}
                       type="button"
                       onClick={() => pick(cat.slug)}
-                      className="group text-left p-3.5 sm:p-4 rounded-2xl border border-stone-200 bg-white hover:border-[#F5D103] hover:shadow-md transition-all duration-200 flex items-center gap-3.5 cursor-pointer shadow-2xs"
+                      className="group text-left p-3.5 sm:p-4 rounded-2xl border border-stone-200 bg-white hover:border-[#F7D046] hover:shadow-md transition-all duration-200 flex items-center gap-3.5 cursor-pointer shadow-2xs"
                     >
                       <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-xl bg-white flex items-center justify-center p-1.5 overflow-hidden shrink-0 border border-stone-200 group-hover:scale-105 transition-transform duration-200">
                         <Picture image={cat.image} loading="lazy" className="w-full h-full object-contain" />
@@ -120,7 +120,7 @@ export const ShopMegaMenu: React.FC<ShopMegaMenuProps> = ({ isOpen, onClose, onS
                         key={i}
                         link={p.href}
                         onClick={onClose}
-                        className="px-3.5 py-1.5 rounded-full bg-white border border-stone-200 hover:bg-[#F5D103] hover:text-[#18181B] hover:border-[#F5D103] text-xs font-bold text-[#18181B] shadow-2xs transition-all cursor-pointer"
+                        className="px-3.5 py-1.5 rounded-full bg-white border border-stone-200 hover:bg-[#F7D046] hover:text-[#18181B] hover:border-[#F7D046] text-xs font-bold text-[#18181B] shadow-2xs transition-all cursor-pointer"
                       >
                         {p.label}
                       </CmsA>

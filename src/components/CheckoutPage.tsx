@@ -26,7 +26,7 @@ const stripeKey = import.meta.env.VITE_STRIPE_PUBLISHABLE_KEY;
 let stripePromise: Promise<Stripe | null> | null = null;
 const getStripe = () => (stripePromise ??= stripeKey ? loadStripe(stripeKey) : Promise.resolve(null));
 
-const field = 'w-full text-sm px-3 py-2.5 rounded-xl border border-stone-200 focus:outline-none focus:border-[#F5D103] focus:ring-2 focus:ring-[#F5D103]/20 bg-white';
+const field = 'w-full text-sm px-3 py-2.5 rounded-xl border border-stone-200 focus:outline-none focus:border-[#F7D046] focus:ring-2 focus:ring-[#F7D046]/20 bg-white';
 const card = 'bg-white rounded-3xl border border-stone-200/90 p-5 sm:p-7 shadow-2xs';
 
 function readSaved(): { checkoutId: string; key: string } | null {
@@ -48,7 +48,7 @@ function writeSaved(v: { checkoutId: string; key: string } | null) {
 
 const StepHeading: React.FC<{ n: number; title: string; done?: boolean; icon: React.ReactNode }> = ({ n, title, done, icon }) => (
   <div className="flex items-center gap-3 mb-4">
-    <span className={`w-8 h-8 rounded-full flex items-center justify-center text-xs font-extrabold ${done ? 'bg-[#18181B] text-[#F5D103]' : 'bg-amber-100 text-[#B45309]'}`}>
+    <span className={`w-8 h-8 rounded-full flex items-center justify-center text-xs font-extrabold ${done ? 'bg-[#18181B] text-[#F7D046]' : 'bg-amber-100 text-[#B45309]'}`}>
       {done ? <CheckCircle2 className="w-4 h-4" /> : n}
     </span>
     <h2 className="font-serif-heading font-bold text-lg sm:text-xl text-[#18181B] flex items-center gap-2">{icon}{title}</h2>
@@ -79,7 +79,7 @@ const StripePay: React.FC<{ label: string; disabled: boolean; onPlace: (confirm:
             return error ? (error.message ?? 'Card error') : null;
           })
         }
-        className="w-full py-4 rounded-full bg-[#18181B] hover:bg-[#E5A800] hover:text-[#18181B] text-white font-bold text-sm flex items-center justify-center gap-2 shadow-md transition-all cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+        className="w-full py-4 rounded-full bg-[#18181B] hover:bg-[#ECC024] hover:text-[#18181B] text-white font-bold text-sm flex items-center justify-center gap-2 shadow-md transition-all cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
       >
         <Lock className="w-4 h-4" />
         {label}
@@ -272,13 +272,13 @@ export const CheckoutPage: React.FC<CheckoutPageProps> = ({ onOpenLocationModal 
         <div className="max-w-3xl mx-auto">
           <motion.div initial={{ opacity: 0, scale: 0.96, y: 20 }} animate={{ opacity: 1, scale: 1, y: 0 }} transition={{ duration: 0.4, ease: 'easeOut' }} className="bg-white rounded-3xl border border-stone-200/90 shadow-xl overflow-hidden">
             <div className="bg-[#18181B] text-white p-8 sm:p-10 text-center">
-              <div className="w-20 h-20 rounded-full bg-[#F5D103] text-[#18181B] flex items-center justify-center mx-auto mb-4 shadow-lg">
+              <div className="w-20 h-20 rounded-full bg-[#F7D046] text-[#18181B] flex items-center justify-center mx-auto mb-4 shadow-lg">
                 <CheckCircle2 className="w-10 h-10 stroke-[2.5]" />
               </div>
               <span className="inline-block text-xs font-extrabold uppercase tracking-widest bg-white/15 px-3 py-1 rounded-full mb-2">{cms.t('checkout.success.badge')}</span>
               <h1 className="text-2xl sm:text-4xl font-extrabold tracking-tight mb-2">{cms.t('checkout.success.title', { name: context?.customer?.firstName ?? '' })}</h1>
               <p className="text-stone-300 text-sm sm:text-base max-w-md mx-auto">
-                <InlineText text={pending ? cms.t('checkout.success.pending') : cms.t('checkout.success.text', { number: success.orderNumber })} strongClass="text-[#F5D103]" />
+                <InlineText text={pending ? cms.t('checkout.success.pending') : cms.t('checkout.success.text', { number: success.orderNumber })} strongClass="text-[#F7D046]" />
               </p>
               {slot && <p className="mt-3 text-sm"><InlineText text={cms.t('checkout.success.slot', { slot: `${slot.dayLabel}, ${slot.timeLabel}` })} /></p>}
             </div>
@@ -289,7 +289,7 @@ export const CheckoutPage: React.FC<CheckoutPageProps> = ({ onOpenLocationModal 
                   const done = reached.includes(s) || (s === 'picking' && reached.some((r) => ['picked', 'paid'].includes(r)));
                   return (
                     <li key={s} className="flex items-start gap-3 sm:flex-col sm:items-center sm:text-center">
-                      <span className={`w-8 h-8 rounded-full flex items-center justify-center font-bold text-xs shrink-0 ${done ? 'bg-[#18181B] text-[#F5D103]' : 'bg-stone-100 text-stone-400'}`}>{done ? '✓' : i + 1}</span>
+                      <span className={`w-8 h-8 rounded-full flex items-center justify-center font-bold text-xs shrink-0 ${done ? 'bg-[#18181B] text-[#F7D046]' : 'bg-stone-100 text-stone-400'}`}>{done ? '✓' : i + 1}</span>
                       <span className="text-xs font-bold text-[#18181B]">{stepLabels[i]}</span>
                     </li>
                   );
@@ -312,8 +312,8 @@ export const CheckoutPage: React.FC<CheckoutPageProps> = ({ onOpenLocationModal 
             </div>
             <div className="p-6 sm:p-8 bg-stone-50 flex flex-wrap gap-3 justify-center">
               <button type="button" onClick={() => window.print()} className="px-5 py-2.5 rounded-full border border-stone-300 bg-white text-xs font-bold flex items-center gap-2 cursor-pointer"><Printer className="w-4 h-4" />{cms.t('checkout.success.print')}</button>
-              <button type="button" onClick={() => goToAccount(`orders/${success.orderNumber}`)} className="px-5 py-2.5 rounded-full bg-[#18181B] text-[#F5D103] text-xs font-bold cursor-pointer">{cms.t('checkout.success.view')}</button>
-              <button type="button" onClick={() => goToShop()} className="px-5 py-2.5 rounded-full bg-[#F5D103] text-[#18181B] text-xs font-bold cursor-pointer">{cms.t('checkout.success.continue')}</button>
+              <button type="button" onClick={() => goToAccount(`orders/${success.orderNumber}`)} className="px-5 py-2.5 rounded-full bg-[#18181B] text-[#F7D046] text-xs font-bold cursor-pointer">{cms.t('checkout.success.view')}</button>
+              <button type="button" onClick={() => goToShop()} className="px-5 py-2.5 rounded-full bg-[#F7D046] text-[#18181B] text-xs font-bold cursor-pointer">{cms.t('checkout.success.continue')}</button>
             </div>
           </motion.div>
         </div>
@@ -333,7 +333,7 @@ export const CheckoutPage: React.FC<CheckoutPageProps> = ({ onOpenLocationModal 
         <div className="w-16 h-16 rounded-full bg-amber-100 text-[#B45309] flex items-center justify-center mx-auto mb-4"><ShoppingBag className="w-8 h-8" /></div>
         <h1 className="font-serif-heading font-bold text-2xl text-[#18181B] mb-2">{cms.t('checkout.main.empty_title')}</h1>
         <p className="text-sm text-[#737A72] mb-6">{cms.t('checkout.main.empty_text')}</p>
-        <button type="button" onClick={() => goToShop()} className="px-6 py-3 rounded-full bg-[#18181B] text-[#F5D103] text-xs font-bold cursor-pointer">{cms.t('checkout.main.empty_button')}</button>
+        <button type="button" onClick={() => goToShop()} className="px-6 py-3 rounded-full bg-[#18181B] text-[#F7D046] text-xs font-bold cursor-pointer">{cms.t('checkout.main.empty_button')}</button>
       </>,
     );
   }
@@ -344,7 +344,7 @@ export const CheckoutPage: React.FC<CheckoutPageProps> = ({ onOpenLocationModal 
         <div className="w-16 h-16 rounded-full bg-amber-100 text-[#B45309] flex items-center justify-center mx-auto mb-4"><Lock className="w-8 h-8" /></div>
         <h1 className="font-serif-heading font-bold text-2xl text-[#18181B] mb-2">{cms.t('checkout.main.sign_in_title')}</h1>
         <p className="text-sm text-[#737A72] mb-6">{cms.t('checkout.main.sign_in_text')}</p>
-        <button type="button" onClick={() => goToAccount('sign-in?next=/checkout')} className="px-6 py-3 rounded-full bg-[#18181B] text-[#F5D103] text-xs font-bold cursor-pointer">{cms.t('checkout.main.sign_in_button')}</button>
+        <button type="button" onClick={() => goToAccount('sign-in?next=/checkout')} className="px-6 py-3 rounded-full bg-[#18181B] text-[#F7D046] text-xs font-bold cursor-pointer">{cms.t('checkout.main.sign_in_button')}</button>
       </>,
     );
   }
@@ -386,8 +386,8 @@ export const CheckoutPage: React.FC<CheckoutPageProps> = ({ onOpenLocationModal 
               ) : (
                 <div className="space-y-2">
                   {addresses.map((a) => (
-                    <label key={a.id} className={`flex items-start gap-3 p-3.5 rounded-2xl border cursor-pointer transition-colors ${a.id === addressId ? 'border-[#F5D103] bg-amber-50/50' : 'border-stone-200 hover:border-stone-300'}`}>
-                      <input type="radio" name="address" checked={a.id === addressId} onChange={() => chooseAddress(a.id)} className="mt-1 accent-[#F5D103]" />
+                    <label key={a.id} className={`flex items-start gap-3 p-3.5 rounded-2xl border cursor-pointer transition-colors ${a.id === addressId ? 'border-[#F7D046] bg-amber-50/50' : 'border-stone-200 hover:border-stone-300'}`}>
+                      <input type="radio" name="address" checked={a.id === addressId} onChange={() => chooseAddress(a.id)} className="mt-1 accent-[#F7D046]" />
                       <span className="text-sm">
                         <strong className="text-[#18181B]">{a.label}</strong> · {a.fullName}<br />
                         <span className="text-stone-600">{[a.line1, a.line2, a.city, a.postcode].filter(Boolean).join(', ')}</span>
@@ -416,7 +416,7 @@ export const CheckoutPage: React.FC<CheckoutPageProps> = ({ onOpenLocationModal 
                         <input type="tel" autoComplete="tel" placeholder={cms.t('checkout.address.phone_placeholder')} className={field} value={draft.phone} onChange={(e) => setDraft({ ...draft, phone: e.target.value })} />
                       </label>
                       <div className="sm:col-span-2 flex gap-2">
-                        <button type="submit" disabled={busy} className="px-5 py-2.5 rounded-full bg-[#18181B] text-[#F5D103] text-xs font-bold cursor-pointer disabled:opacity-60">{cms.t('checkout.address.save')}</button>
+                        <button type="submit" disabled={busy} className="px-5 py-2.5 rounded-full bg-[#18181B] text-[#F7D046] text-xs font-bold cursor-pointer disabled:opacity-60">{cms.t('checkout.address.save')}</button>
                         <button type="button" onClick={() => setAddingAddress(false)} className="px-5 py-2.5 rounded-full border border-stone-300 text-xs font-bold cursor-pointer">{cms.t('checkout.address.cancel')}</button>
                       </div>
                     </form>
@@ -452,7 +452,7 @@ export const CheckoutPage: React.FC<CheckoutPageProps> = ({ onOpenLocationModal 
                               disabled={full || busy}
                               onClick={() => void chooseSlot(s)}
                               aria-pressed={selected}
-                              className={`text-left p-3 rounded-2xl border transition-all cursor-pointer disabled:cursor-not-allowed ${selected ? 'border-[#F5D103] bg-amber-50/60 shadow-xs' : full ? 'border-stone-100 bg-stone-50 text-stone-400' : 'border-stone-200 hover:border-stone-300 bg-white'}`}
+                              className={`text-left p-3 rounded-2xl border transition-all cursor-pointer disabled:cursor-not-allowed ${selected ? 'border-[#F7D046] bg-amber-50/60 shadow-xs' : full ? 'border-stone-100 bg-stone-50 text-stone-400' : 'border-stone-200 hover:border-stone-300 bg-white'}`}
                             >
                               <span className="block text-sm font-bold text-[#18181B]">{s.timeLabel}</span>
                               {s.serviceLabel && <span className="block text-[11px] text-stone-500">{s.serviceLabel}</span>}
@@ -489,7 +489,7 @@ export const CheckoutPage: React.FC<CheckoutPageProps> = ({ onOpenLocationModal 
                   <legend className="text-xs font-semibold text-[#18181B] mb-2">{cms.t('checkout.details.subs')}</legend>
                   {(['allow', 'dont_allow'] as const).map((v) => (
                     <label key={v} className="flex items-center gap-2 text-sm text-stone-700 mb-1.5 cursor-pointer">
-                      <input type="radio" name="subs" checked={checkout.substitutionDefault === v} onChange={() => void update({ substitutionDefault: v })} className="accent-[#F5D103]" />
+                      <input type="radio" name="subs" checked={checkout.substitutionDefault === v} onChange={() => void update({ substitutionDefault: v })} className="accent-[#F7D046]" />
                       {v === 'allow' ? cms.t('checkout.details.subs_allow') : cms.t('checkout.details.subs_dont')}
                     </label>
                   ))}
@@ -505,7 +505,7 @@ export const CheckoutPage: React.FC<CheckoutPageProps> = ({ onOpenLocationModal 
                         <label className="text-xs font-semibold text-[#18181B]">{cms.t('checkout.details.age_label')}
                           <input type="date" className={field} value={dob} onChange={(e) => setDob(e.target.value)} max={new Date().toISOString().slice(0, 10)} />
                         </label>
-                        <button type="button" disabled={!dob || busy} onClick={() => void update({ dateOfBirth: dob })} className="px-4 py-2.5 rounded-xl bg-[#18181B] text-[#F5D103] text-xs font-bold cursor-pointer disabled:opacity-50">{cms.t('checkout.details.age_confirm')}</button>
+                        <button type="button" disabled={!dob || busy} onClick={() => void update({ dateOfBirth: dob })} className="px-4 py-2.5 rounded-xl bg-[#18181B] text-[#F7D046] text-xs font-bold cursor-pointer disabled:opacity-50">{cms.t('checkout.details.age_confirm')}</button>
                       </div>
                     )}
                   </div>
@@ -522,7 +522,7 @@ export const CheckoutPage: React.FC<CheckoutPageProps> = ({ onOpenLocationModal 
                   <p className="text-xs text-stone-500 mb-4">{cms.t('checkout.payment.auth_note', { amount: formatMoney(checkout.authAmount) })}</p>
                 )}
                 <label className="flex items-start gap-2.5 text-xs text-stone-700 mb-4 cursor-pointer">
-                  <input type="checkbox" checked={acceptTerms} onChange={(e) => setAcceptTerms(e.target.checked)} className="mt-0.5 w-4 h-4 accent-[#F5D103]" />
+                  <input type="checkbox" checked={acceptTerms} onChange={(e) => setAcceptTerms(e.target.checked)} className="mt-0.5 w-4 h-4 accent-[#F7D046]" />
                   <span><InlineText text={cms.t('checkout.payment.terms')} /></span>
                 </label>
                 {processing && <p className="text-xs font-semibold text-[#B45309] mb-3" aria-live="polite">{cms.t('checkout.payment.processing')}</p>}
@@ -535,7 +535,7 @@ export const CheckoutPage: React.FC<CheckoutPageProps> = ({ onOpenLocationModal 
                     <p className="text-sm font-semibold text-rose-600">{cms.t('checkout.payment.unavailable')}</p>
                   )
                 ) : (
-                  <button type="button" disabled={!canPlace} onClick={() => void place()} className="w-full py-4 rounded-full bg-[#18181B] hover:bg-[#E5A800] hover:text-[#18181B] text-white font-bold text-sm flex items-center justify-center gap-2 shadow-md transition-all cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed">
+                  <button type="button" disabled={!canPlace} onClick={() => void place()} className="w-full py-4 rounded-full bg-[#18181B] hover:bg-[#ECC024] hover:text-[#18181B] text-white font-bold text-sm flex items-center justify-center gap-2 shadow-md transition-all cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed">
                     <Lock className="w-4 h-4" />{cms.t('checkout.payment.place', { total })}
                   </button>
                 )}

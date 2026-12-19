@@ -180,7 +180,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenLocationModal, onSelectPro
                   key={`b-${b.slug}`}
                   type="button"
                   onClick={() => { goToShop({ brands: [b.slug] }); setIsSearchFocused(false); setIsMobileSearchOpen(false); setSearchQuery(''); }}
-                  className="px-2.5 py-1 rounded-full text-[11px] font-bold bg-stone-50 border border-stone-200 text-[#18181B] hover:border-[#F5D103] cursor-pointer"
+                  className="px-2.5 py-1 rounded-full text-[11px] font-bold bg-stone-50 border border-stone-200 text-[#18181B] hover:border-[#F7D046] cursor-pointer"
                   title={cms.t('global.header.search_brands')}
                 >
                   {b.name}
@@ -224,14 +224,12 @@ export const Header: React.FC<HeaderProps> = ({ onOpenLocationModal, onSelectPro
   return (
     <>
       <header
-        className={`fixed top-0 left-0 right-0 w-full z-50 transition-colors duration-200 ${
-          isScrolled || isMobileMenuOpen || isMobileSearchOpen
-            ? 'bg-white/95 backdrop-blur-md border-b border-stone-200 shadow-xs'
-            : 'bg-white/95 backdrop-blur-md border-b border-stone-200/80 shadow-2xs'
+        className={`fixed top-0 left-0 right-0 w-full z-50 transition-all duration-200 bg-[#F7D046] border-b border-[#ECC024]/80 ${
+          isScrolled || isMobileMenuOpen || isMobileSearchOpen ? 'shadow-md' : 'shadow-xs'
         }`}
       >
         <div className="hidden lg:block absolute right-0 top-0 bottom-0 h-full w-full lg:w-1/3 pointer-events-none overflow-hidden select-none">
-          <CmsImg k="global.header.decor" className="absolute right-0 top-1/2 -translate-y-1/2 h-full w-auto max-w-none object-contain object-right opacity-60" />
+          <CmsImg k="global.header.decor" className="absolute right-0 top-1/2 -translate-y-1/2 h-full w-auto max-w-none object-contain object-right opacity-20 mix-blend-multiply" />
         </div>
 
         <div className="w-full px-4 sm:px-6 lg:px-8 xl:px-10 2xl:px-12 relative z-10">
@@ -258,7 +256,11 @@ export const Header: React.FC<HeaderProps> = ({ onOpenLocationModal, onSelectPro
                 className="flex items-center group cursor-pointer focus:outline-none py-1"
                 aria-label={cms.t('global.brand.home_aria')}
               >
-                <CmsImg k="global.brand.logo" className="h-10 sm:h-12 w-auto object-contain group-hover:scale-105 transition-transform duration-200 drop-shadow-xs" />
+                <img
+                  src="/varam-logo-main.jpg"
+                  alt="Varam Foods"
+                  className="h-10 sm:h-11 w-auto object-contain rounded-xl ring-1 ring-black/15 shadow-xs group-hover:scale-105 transition-transform duration-200"
+                />
               </button>
             </div>
 
@@ -298,18 +300,18 @@ export const Header: React.FC<HeaderProps> = ({ onOpenLocationModal, onSelectPro
                       }}
                       aria-expanded={isBrands || isShop ? isDropdownOpen : undefined}
                       className={`py-1.5 px-0.5 inline-flex items-center gap-1.5 transition-colors cursor-pointer select-none text-[13.5px] xl:text-sm ${
-                        active ? 'text-[#B45309] font-extrabold' : 'text-[#18181B] hover:text-[#B45309] font-bold'
+                        active ? 'text-[#18181B] font-extrabold' : 'text-[#18181B]/85 hover:text-[#18181B] font-bold'
                       }`}
                     >
                       <span className="relative pb-0.5">
                         {item.label}
-                        {active && <span className="absolute bottom-0 left-0 right-0 h-[2px] bg-[#F5D103] rounded-full" />}
+                        {active && <span className="absolute bottom-0 left-0 right-0 h-[2px] bg-[#18181B] rounded-full" />}
                       </span>
                       {badge && (
-                        <span className="px-1.5 py-0.5 rounded-full text-[10px] font-extrabold bg-[#F5D103] text-[#18181B] leading-none shadow-2xs">{badge}</span>
+                        <span className="px-1.5 py-0.5 rounded-full text-[10px] font-extrabold bg-[#18181B] text-[#F7D046] leading-none shadow-2xs">{badge}</span>
                       )}
                       {(isBrands || isShop) && (
-                        <ChevronDown className={`w-4 h-4 transition-transform duration-200 ${isDropdownOpen ? 'rotate-180 text-[#B45309]' : 'text-[#18181B]/70'}`} />
+                        <ChevronDown className={`w-4 h-4 transition-transform duration-200 ${isDropdownOpen ? 'rotate-180 text-[#18181B]' : 'text-[#18181B]/75'}`} />
                       )}
                     </button>
                   </div>
@@ -327,7 +329,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenLocationModal, onSelectPro
                   onFocus={() => setIsSearchFocused(true)}
                   placeholder={cms.t('global.header.search_placeholder')}
                   aria-label={cms.t('global.header.search_aria')}
-                  className="w-full text-[#18181B] text-xs sm:text-[13px] font-medium placeholder-stone-400 pl-8.5 pr-7 py-2 rounded-full border border-stone-200 bg-white hover:border-[#F5D103] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#F5D103]/30 focus:border-[#F5D103] transition-all shadow-2xs [&::-webkit-search-cancel-button]:hidden"
+                  className="w-full text-[#18181B] text-xs sm:text-[13px] font-medium placeholder-stone-500 pl-8.5 pr-7 py-2 rounded-full border border-black/10 bg-white/95 hover:bg-white focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#18181B]/20 focus:border-[#18181B]/30 transition-all shadow-2xs [&::-webkit-search-cancel-button]:hidden"
                 />
                 <Search className="w-3.5 h-3.5 text-[#18181B]/70 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
                 {searchQuery && (
@@ -349,10 +351,10 @@ export const Header: React.FC<HeaderProps> = ({ onOpenLocationModal, onSelectPro
               <button
                 type="button"
                 onClick={onOpenLocationModal}
-                className="hidden xl:flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-[#18181B] hover:text-[#B45309] rounded-full border border-stone-200 bg-white hover:border-[#F5D103] transition-colors cursor-pointer shadow-2xs"
+                className="hidden xl:flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-[#18181B] rounded-full border border-black/10 bg-white/90 hover:bg-white transition-colors cursor-pointer shadow-2xs"
                 title={cms.t('global.header.location_title')}
               >
-                <MapPin className="w-3.5 h-3.5 text-[#B45309]" />
+                <MapPin className="w-3.5 h-3.5 text-[#18181B]" />
                 <span className="truncate max-w-[110px]">{postcodeLabel}</span>
               </button>
 
@@ -374,7 +376,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenLocationModal, onSelectPro
                 <button
                   type="button"
                   onClick={() => (onOpenAccountModal ? onOpenAccountModal() : goToAccount())}
-                  className={`p-1.5 rounded-full transition-colors cursor-pointer ${currentView === 'account' ? 'text-[#B45309] bg-[#F5D103]/15' : 'text-[#18181B] hover:text-[#B45309]'}`}
+                  className={`p-1.5 rounded-full transition-colors cursor-pointer ${currentView === 'account' ? 'text-[#B45309] bg-[#F7D046]/15' : 'text-[#18181B] hover:text-[#B45309]'}`}
                   aria-label={cms.t('global.header.account_aria')}
                 >
                   <User className="w-4.5 h-4.5 stroke-[2]" />
@@ -396,7 +398,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenLocationModal, onSelectPro
                         variants={badgePopVariants}
                         initial="initial"
                         animate="animate"
-                        className="absolute top-0 right-0 w-3.5 h-3.5 rounded-full bg-[#F5D103] text-[#18181B] text-[8.5px] font-bold flex items-center justify-center border border-white shadow-2xs"
+                        className="absolute top-0 right-0 w-3.5 h-3.5 rounded-full bg-[#18181B] text-[#F7D046] text-[8.5px] font-bold flex items-center justify-center border border-[#F7D046] shadow-2xs"
                       >
                         {totalItems}
                       </motion.span>
@@ -410,18 +412,18 @@ export const Header: React.FC<HeaderProps> = ({ onOpenLocationModal, onSelectPro
                 <button
                   type="button"
                   onClick={toggleSound}
-                  className="p-1.5 rounded-full text-stone-600 hover:text-[#B45309] hover:bg-stone-100/70 transition-colors cursor-pointer active:scale-90"
+                  className="p-1.5 rounded-full text-[#18181B]/80 hover:text-[#18181B] hover:bg-black/10 transition-colors cursor-pointer active:scale-90"
                   aria-label={isMuted ? cms.t('global.header.sound_on_aria') : cms.t('global.header.sound_off_aria')}
                   title={isMuted ? cms.t('global.header.sound_muted_title') : cms.t('global.header.sound_active_title')}
                 >
-                  {isMuted ? <VolumeX className="w-4 h-4 text-stone-400" /> : <Volume2 className="w-4 h-4 text-[#B45309]" />}
+                  {isMuted ? <VolumeX className="w-4 h-4 text-[#18181B]/50" /> : <Volume2 className="w-4 h-4 text-[#18181B]" />}
                 </button>
 
                 <button
                   type="button"
                   onClick={() => (onOpenAccountModal ? onOpenAccountModal() : goToAccount())}
                   className={`p-1.5 rounded-full transition-colors cursor-pointer active:scale-90 ${
-                    currentView === 'account' ? 'text-[#B45309] bg-[#F5D103]/15 ring-1 ring-[#F5D103]/30' : 'text-stone-600 hover:text-[#B45309] hover:bg-amber-100/50'
+                    currentView === 'account' ? 'text-[#F7D046] bg-[#18181B]' : 'text-[#18181B]/80 hover:text-[#18181B] hover:bg-black/10'
                   }`}
                   aria-label={cms.t('global.header.account_aria')}
                   title={cms.t('global.header.account_title')}
@@ -433,7 +435,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenLocationModal, onSelectPro
                   type="button"
                   onClick={() => goToWishlist()}
                   className={`relative p-1.5 rounded-full transition-colors cursor-pointer active:scale-90 ${
-                    currentView === 'wishlist' ? 'text-rose-600 bg-rose-50' : 'text-stone-600 hover:text-[#B45309] hover:bg-stone-100/70'
+                    currentView === 'wishlist' ? 'text-rose-600 bg-white' : 'text-[#18181B]/80 hover:text-[#18181B] hover:bg-black/10'
                   }`}
                   aria-label={cms.t('global.header.wishlist_aria')}
                   title={cms.t('global.header.wishlist_title')}
@@ -446,7 +448,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenLocationModal, onSelectPro
                         variants={badgePopVariants}
                         initial="initial"
                         animate="animate"
-                        className="absolute -top-0.5 -right-0.5 w-3.5 h-3.5 rounded-full bg-[#F5D103] text-[#18181B] text-[9px] font-bold flex items-center justify-center border border-white"
+                        className="absolute -top-0.5 -right-0.5 w-3.5 h-3.5 rounded-full bg-[#18181B] text-[#F7D046] text-[9px] font-bold flex items-center justify-center border border-[#F7D046]"
                       >
                         {wishlistCount}
                       </motion.span>
@@ -459,10 +461,10 @@ export const Header: React.FC<HeaderProps> = ({ onOpenLocationModal, onSelectPro
                   id="desktop-cart-btn"
                   data-cart-btn="true"
                   onClick={() => setIsCartOpen(true)}
-                  className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#F5D103] text-[#18181B] hover:bg-[#E5A800] active:scale-95 transition-all text-xs font-semibold shadow-2xs cursor-pointer group"
+                  className="flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#18181B] text-white hover:bg-stone-800 active:scale-95 transition-all text-xs font-semibold shadow-xs cursor-pointer group"
                   aria-label={cms.t('global.header.cart_aria', { count: totalItems })}
                 >
-                  <ShoppingBag className="w-3.5 h-3.5 text-[#18181B]" />
+                  <ShoppingBag className="w-3.5 h-3.5 text-[#F7D046]" />
                   <span className="font-bold">{formatMoney(total)}</span>
                   <AnimatePresence mode="popLayout">
                     {totalItems > 0 && (
@@ -471,7 +473,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenLocationModal, onSelectPro
                         variants={badgePopVariants}
                         initial="initial"
                         animate="animate"
-                        className="w-4 h-4 rounded-full bg-[#18181B] text-[#F5D103] text-[9.5px] font-extrabold flex items-center justify-center -ml-0.5"
+                        className="w-4 h-4 rounded-full bg-[#F7D046] text-[#18181B] text-[9.5px] font-extrabold flex items-center justify-center -ml-0.5"
                       >
                         {totalItems}
                       </motion.span>
@@ -560,7 +562,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenLocationModal, onSelectPro
               onFocus={() => setIsSearchFocused(true)}
               placeholder={cms.t('global.header.search_placeholder_mobile')}
               aria-label={cms.t('global.header.search_aria')}
-              className="w-full bg-white text-xs pl-9 pr-8 py-2.5 rounded-full border border-stone-200 focus:outline-none focus:ring-2 focus:ring-[#F5D103]/30 focus:border-[#F5D103] shadow-2xs text-[#18181B] placeholder-stone-400 [&::-webkit-search-cancel-button]:hidden"
+              className="w-full bg-white text-xs pl-9 pr-8 py-2.5 rounded-full border border-stone-200 focus:outline-none focus:ring-2 focus:ring-[#F7D046]/30 focus:border-[#F7D046] shadow-2xs text-[#18181B] placeholder-stone-400 [&::-webkit-search-cancel-button]:hidden"
             />
             <Search className="w-4 h-4 text-stone-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
             {searchQuery && (
@@ -605,13 +607,13 @@ export const Header: React.FC<HeaderProps> = ({ onOpenLocationModal, onSelectPro
                     }`}
                   >
                     <div className="flex items-center gap-3">
-                      <span className="w-8 h-8 rounded-xl bg-stone-100 flex items-center justify-center text-stone-700 group-hover:bg-[#F5D103] group-hover:text-[#18181B] transition-colors">
+                      <span className="w-8 h-8 rounded-xl bg-stone-100 flex items-center justify-center text-stone-700 group-hover:bg-[#F7D046] group-hover:text-[#18181B] transition-colors">
                         <CmsIcon name={item.icon} className="w-4 h-4" />
                       </span>
                       <span className="font-bold text-[15px] text-[#18181B] group-hover:text-[#B45309]">{item.label}</span>
                     </div>
                     <div className="flex items-center gap-2">
-                      {badge && <span className="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-[#F5D103] text-[#18181B]">{badge}</span>}
+                      {badge && <span className="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-[#F7D046] text-[#18181B]">{badge}</span>}
                       {isBrands ? (
                         <ChevronDown className={`w-4 h-4 text-[#18181B]/60 transition-transform duration-200 ${isMobileBrandsOpen ? 'rotate-180 text-[#B45309]' : ''}`} />
                       ) : (
@@ -628,7 +630,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenLocationModal, onSelectPro
                           value={mobileBrandSearch}
                           onChange={(e) => setMobileBrandSearch(e.target.value)}
                           placeholder={cms.t('global.header.brand_search_mobile', { count: brandCount })}
-                          className="w-full text-xs font-medium text-[#18181B] bg-white pl-8 pr-7 py-2 rounded-xl border border-stone-200 focus:outline-none focus:ring-1 focus:ring-[#F5D103]"
+                          className="w-full text-xs font-medium text-[#18181B] bg-white pl-8 pr-7 py-2 rounded-xl border border-stone-200 focus:outline-none focus:ring-1 focus:ring-[#F7D046]"
                         />
                         <Search className="w-3.5 h-3.5 text-stone-400 absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                         {mobileBrandSearch && (
@@ -650,7 +652,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenLocationModal, onSelectPro
                             type="button"
                             onClick={() => setMobileBrandGroup(grp)}
                             className={`px-2.5 py-0.5 rounded-full text-[11px] font-bold whitespace-nowrap transition-colors cursor-pointer ${
-                              mobileBrandGroup === grp ? 'bg-[#F5D103] text-[#18181B]' : 'bg-white border border-stone-200 text-stone-700 hover:text-[#18181B]'
+                              mobileBrandGroup === grp ? 'bg-[#F7D046] text-[#18181B]' : 'bg-white border border-stone-200 text-stone-700 hover:text-[#18181B]'
                             }`}
                           >
                             {grp === 'All' ? cms.t('global.header.brand_group_all') : grp}
@@ -668,7 +670,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenLocationModal, onSelectPro
                               setIsMobileBrandsOpen(false);
                               goToShop({ brands: [b.slug] });
                             }}
-                            className="px-2.5 py-1 rounded-lg text-xs font-semibold bg-white border border-stone-200 text-[#18181B] hover:text-[#B45309] hover:border-[#F5D103] active:bg-amber-100 cursor-pointer shadow-2xs"
+                            className="px-2.5 py-1 rounded-lg text-xs font-semibold bg-white border border-stone-200 text-[#18181B] hover:text-[#B45309] hover:border-[#F7D046] active:bg-amber-100 cursor-pointer shadow-2xs"
                           >
                             {b.name}
                           </button>

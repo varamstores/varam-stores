@@ -154,7 +154,7 @@ export const RewardsPanel: React.FC = () => {
                     showToast(errorMessage(err));
                   }
                 }}
-                className="px-4 py-2 rounded-full bg-[#F5D103] text-[#18181B] text-xs font-bold cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed">
+                className="px-4 py-2 rounded-full bg-[#F7D046] text-[#18181B] text-xs font-bold cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed">
                 {cms.t('account.rewards.redeem')}
               </button>
             </li>

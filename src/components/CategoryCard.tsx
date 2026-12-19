@@ -25,10 +25,10 @@ export const CategoryCard: React.FC<CategoryCardProps> = ({ category, isSelected
         />
       </div>
       <div className="mt-2.5 sm:mt-3 flex flex-col items-center w-full px-1">
-        <span className={`block text-center text-xs sm:text-[13px] md:text-sm font-bold tracking-tight transition-colors duration-200 ${isSelected ? 'text-[#EA580C]' : 'text-[#18181B] group-hover:text-[#EA580C]'}`}>
+        <span className={`block text-center text-xs sm:text-[13px] md:text-sm font-bold tracking-tight transition-colors duration-200 ${isSelected ? 'text-[#B45309]' : 'text-[#18181B] group-hover:text-[#B45309]'}`}>
           {category.name}
         </span>
-        <div className={`h-0.5 rounded-full mt-1.5 transition-all duration-300 ${isSelected ? 'w-6 bg-[#EA580C]' : 'w-0 group-hover:w-5 bg-[#EA580C]/80'}`} />
+        <div className={`h-0.5 rounded-full mt-1.5 transition-all duration-300 ${isSelected ? 'w-6 bg-[#F7D046]' : 'w-0 group-hover:w-5 bg-[#F7D046]'}`} />
       </div>
     </button>
   </div>

@@ -43,10 +43,10 @@ export const UserAccountPage: React.FC<{ tab: string | null }> = ({ tab }) => {
     return (
       <div className="min-h-[60vh] bg-[#F8FAFC] py-12 px-4 flex items-start justify-center">
         <div className="w-full max-w-md bg-white rounded-3xl border border-stone-200 p-8 shadow-sm text-center">
-          <div className="w-14 h-14 rounded-full bg-[#18181B] text-[#F5D103] mx-auto mb-4 flex items-center justify-center"><Briefcase className="w-6 h-6" /></div>
+          <div className="w-14 h-14 rounded-full bg-[#18181B] text-[#F7D046] mx-auto mb-4 flex items-center justify-center"><Briefcase className="w-6 h-6" /></div>
           <h1 className="font-serif-heading font-bold text-2xl text-[#18181B] mb-2">{cms.t('account.staff.title')}</h1>
           <p className="text-sm text-stone-600 mb-6">{cms.t('account.staff.text', { role: auth.context.staff?.roleName ?? '' })}</p>
-          <button type="button" onClick={() => goToAdmin()} className="w-full py-3 rounded-full bg-[#18181B] text-[#F5D103] text-sm font-bold cursor-pointer mb-3">{cms.t('account.staff.portal')}</button>
+          <button type="button" onClick={() => goToAdmin()} className="w-full py-3 rounded-full bg-[#18181B] text-[#F7D046] text-sm font-bold cursor-pointer mb-3">{cms.t('account.staff.portal')}</button>
           <button type="button" onClick={() => goToAccount('create-profile')} className="text-xs font-bold text-[#B45309] hover:underline cursor-pointer">{cms.t('account.staff.shop_too')}</button>
           <button type="button" onClick={() => void auth.signOut().then(() => { showToast(cms.t('global.toasts.signed_out')); goToHome(); })} className="block mx-auto mt-4 text-xs font-bold text-stone-500 hover:underline cursor-pointer">{cms.t('account.nav.sign_out')}</button>
         </div>
@@ -74,7 +74,7 @@ export const UserAccountPage: React.FC<{ tab: string | null }> = ({ tab }) => {
           <nav aria-label={cms.t('account.nav.overview')} className="bg-white rounded-3xl border border-stone-200/90 p-3 shadow-2xs flex lg:flex-col gap-1 overflow-x-auto scrollbar-none">
             {nav.map((n) => (
               <button key={n.id} type="button" onClick={() => goToAccount(n.id === 'overview' ? undefined : n.id)} aria-current={active === n.id ? 'page' : undefined}
-                className={`flex items-center gap-2.5 px-3.5 py-2.5 rounded-2xl text-sm font-semibold whitespace-nowrap transition-colors cursor-pointer ${active === n.id ? 'bg-[#18181B] text-[#F5D103]' : 'text-[#18181B] hover:bg-amber-50'}`}>
+                className={`flex items-center gap-2.5 px-3.5 py-2.5 rounded-2xl text-sm font-semibold whitespace-nowrap transition-colors cursor-pointer ${active === n.id ? 'bg-[#18181B] text-[#F7D046]' : 'text-[#18181B] hover:bg-amber-50'}`}>
                 <n.icon className="w-4 h-4" />{n.label}
               </button>
             ))}

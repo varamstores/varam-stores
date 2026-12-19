@@ -24,7 +24,7 @@ export const WhyFreshMart: React.FC = () => {
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
           {items.map((b, i) => (
-            <div key={i} className="bg-[#F8FAFC] rounded-2xl p-6 border border-stone-200 hover:border-[#F5D103] hover:shadow-md transition-all duration-200 flex flex-col items-start justify-between">
+            <div key={i} className="bg-[#F8FAFC] rounded-2xl p-6 border border-stone-200 hover:border-[#F7D046] hover:shadow-md transition-all duration-200 flex flex-col items-start justify-between">
               <div>
                 <div className="w-12 h-12 rounded-xl bg-white border border-stone-200 text-[#18181B] flex items-center justify-center mb-5 shadow-2xs">
                   <CmsIcon name={b.icon} className="w-6 h-6 text-[#B45309]" />

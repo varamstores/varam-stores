@@ -1,7 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useCms } from '../cms/CmsProvider';
-import { CmsImg } from '../cms/components';
 
 /**
  * Minimal brand loading screen. Stays until CMS content has loaded at least once;
@@ -75,9 +74,10 @@ export const Preloader: React.FC = () => {
                 transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
                 className="mb-7"
               >
-                <CmsImg
-                  k="global.brand.loader_logo"
-                  className="w-40 sm:w-48 h-auto object-contain"
+                <img
+                  src="/varam-logo-main.jpg"
+                  alt="Varam Foods"
+                  className="w-44 sm:w-52 h-auto object-contain rounded-xl shadow-sm"
                 />
               </motion.div>
             )}
@@ -91,15 +91,15 @@ export const Preloader: React.FC = () => {
                     e.stopPropagation();
                     void cms.reload();
                   }}
-                  className="px-5 py-2 rounded-full bg-[#F5D103] hover:bg-[#E5A800] text-[#18181B] font-bold text-xs cursor-pointer transition-colors"
+                  className="px-5 py-2 rounded-full bg-[#F7D046] hover:bg-[#ECC024] text-[#18181B] font-bold text-xs cursor-pointer transition-colors"
                 >
                   Try again
                 </button>
               </div>
             ) : (
-              <div className="w-32 sm:w-40 h-[2px] bg-stone-100 rounded-full overflow-hidden">
+              <div className="w-32 sm:w-40 h-[2px] bg-slate-100 rounded-full overflow-hidden">
                 <motion.div
-                  className="h-full bg-gradient-to-r from-[#18181B] to-[#F5D103] rounded-full"
+                  className="h-full bg-gradient-to-r from-[#18181B] via-[#B45309] to-[#F7D046] rounded-full"
                   style={{ width: `${ready ? progress : Math.min(progress, 88)}%` }}
                   transition={{ ease: 'linear' }}
                 />

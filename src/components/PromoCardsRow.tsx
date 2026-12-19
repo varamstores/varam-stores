@@ -27,7 +27,7 @@ export const PromoCardsRow: React.FC = () => {
                   if (code) void applyCoupon(code);
                   if (card.href) navigateHref(card.href);
                 }}
-                className={`gsap-promo-card card-hover-elevate group relative rounded-[28px] overflow-hidden shadow-xs min-h-[360px] sm:min-h-[380px] p-7 sm:p-8 flex flex-col justify-between cursor-pointer text-left border ${light ? 'border-[#F5D103]/40' : 'border-stone-200/70'}`}
+                className={`gsap-promo-card card-hover-elevate group relative rounded-[28px] overflow-hidden shadow-xs min-h-[360px] sm:min-h-[380px] p-7 sm:p-8 flex flex-col justify-between cursor-pointer text-left border ${light ? 'border-[#F7D046]/40' : 'border-stone-200/70'}`}
               >
                 <div className="absolute inset-0 z-0 pointer-events-none">
                   <Picture image={card.image} className="img-zoom-hover w-full h-full object-cover object-center" />
@@ -51,7 +51,7 @@ export const PromoCardsRow: React.FC = () => {
                         <p className="text-[10px] text-stone-500 font-medium leading-tight">{cms.t('home.promo_cards.code_label')}</p>
                         <p className="text-sm font-sans font-bold text-[#18181B] tracking-wider leading-none mt-0.5">{code}</p>
                       </div>
-                      <div className="w-8 h-8 rounded-full bg-[#18181B] group-hover:bg-[#E5A800] text-white flex items-center justify-center shadow-xs transition-colors">
+                      <div className="w-8 h-8 rounded-full bg-[#18181B] group-hover:bg-[#ECC024] text-white flex items-center justify-center shadow-xs transition-colors">
                         <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
                       </div>
                     </div>
@@ -61,7 +61,7 @@ export const PromoCardsRow: React.FC = () => {
                       <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
                     </span>
                   ) : (
-                    <span className="btn-magnetic inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-stone-900/5 border border-[#18181B]/60 text-[#18181B] group-hover:bg-[#F5D103] group-hover:text-[#18181B] group-hover:border-[#F5D103] text-xs font-bold transition-all shadow-2xs">
+                    <span className="btn-magnetic inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-stone-900/5 border border-[#18181B]/60 text-[#18181B] group-hover:bg-[#F7D046] group-hover:text-[#18181B] group-hover:border-[#F7D046] text-xs font-bold transition-all shadow-2xs">
                       <span>{card.button}</span>
                     </span>
                   )}

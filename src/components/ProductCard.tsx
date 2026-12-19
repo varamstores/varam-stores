@@ -45,7 +45,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, onQuickView, 
 
         <div className="absolute top-2.5 left-2.5 right-2.5 flex items-center justify-between pointer-events-none z-10">
           {product.badge ? (
-            <span className="text-[10px] sm:text-[11px] font-black uppercase px-2 py-0.5 rounded-md bg-[#F5D103] text-[#18181B] shadow-2xs pointer-events-auto">{product.badge}</span>
+            <span className="text-[10px] sm:text-[11px] font-black uppercase px-2 py-0.5 rounded-md bg-[#F7D046] text-[#18181B] shadow-2xs pointer-events-auto">{product.badge}</span>
           ) : product.isOrganic ? (
             <span className="inline-flex items-center gap-1 text-[10px] sm:text-[11px] font-extrabold uppercase px-2 py-0.5 rounded-md bg-amber-100 text-[#92400E] border border-amber-200/60 shadow-2xs pointer-events-auto">
               <Leaf className="w-2.5 h-2.5 text-[#B45309]" />
@@ -79,7 +79,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, onQuickView, 
               soundEffects.playTap();
               onQuickView(product);
             }}
-            className="absolute inset-x-3 bottom-2.5 bg-white/95 backdrop-blur-xs text-[#18181B] text-xs font-bold py-2 rounded-xl shadow-md border border-stone-200/80 opacity-0 translate-y-2 group-hover/img:opacity-100 group-hover/img:translate-y-0 focus-visible:opacity-100 focus-visible:translate-y-0 transition-all duration-200 flex items-center justify-center gap-1.5 hover:bg-[#F5D103] hover:text-[#18181B] cursor-pointer z-10"
+            className="absolute inset-x-3 bottom-2.5 bg-white/95 backdrop-blur-xs text-[#18181B] text-xs font-bold py-2 rounded-xl shadow-md border border-stone-200/80 opacity-0 translate-y-2 group-hover/img:opacity-100 group-hover/img:translate-y-0 focus-visible:opacity-100 focus-visible:translate-y-0 transition-all duration-200 flex items-center justify-center gap-1.5 hover:bg-[#F7D046] hover:text-[#18181B] cursor-pointer z-10"
           >
             <Eye className="w-3.5 h-3.5" />
             <span>{cms.t('global.common.quick_view')}</span>
@@ -127,7 +127,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, onQuickView, 
                 type="button"
                 disabled={atMax}
                 onClick={(e) => void updateQuantity(product.id, quantityInCart + 1, e.currentTarget)}
-                className="w-7 h-7 rounded-lg bg-[#F5D103] text-[#18181B] hover:bg-[#E5A800] flex items-center justify-center text-xs font-bold shadow-2xs cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
+                className="w-7 h-7 rounded-lg bg-[#F7D046] text-[#18181B] hover:bg-[#ECC024] flex items-center justify-center text-xs font-bold shadow-2xs cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
                 aria-label={cms.t('global.common.increase_aria')}
                 title={atMax ? cms.t('global.common.max_per_order', { count: product.maxPerOrder ?? 0 }) : undefined}
               >
@@ -139,7 +139,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, onQuickView, 
               type="button"
               disabled={soldOut}
               onClick={(e) => void addToCart(product, 1, e.currentTarget)}
-              className="btn-magnetic w-full py-2.5 px-3 rounded-xl bg-[#F5D103] hover:bg-[#E5A800] text-[#18181B] text-xs sm:text-sm font-extrabold flex items-center justify-center gap-2 transition-all active:scale-[0.97] shadow-2xs hover:shadow-xs group/btn cursor-pointer disabled:bg-stone-200 disabled:text-stone-500 disabled:cursor-not-allowed"
+              className="btn-magnetic w-full py-2.5 px-3 rounded-xl bg-[#F7D046] hover:bg-[#ECC024] text-[#18181B] text-xs sm:text-sm font-extrabold flex items-center justify-center gap-2 transition-all active:scale-[0.97] shadow-2xs hover:shadow-xs group/btn cursor-pointer disabled:bg-stone-200 disabled:text-stone-500 disabled:cursor-not-allowed"
             >
               <ShoppingCart className="w-4 h-4" />
               <span>{soldOut ? cms.t('global.common.notify_out_of_stock') : cms.t('global.common.add_to_basket')}</span>

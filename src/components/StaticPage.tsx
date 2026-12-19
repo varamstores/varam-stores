@@ -22,7 +22,7 @@ export const StaticPage: React.FC<{ pageKey: string }> = ({ pageKey }) => {
         <div className="text-center max-w-md">
           <h1 className="font-serif-heading font-bold text-3xl text-[#18181B] mb-2">{cms.t('global.common.page_not_found_title')}</h1>
           <p className="text-sm text-[#737A72] mb-6">{cms.t('global.common.page_not_found_body')}</p>
-          <button type="button" onClick={goToHome} className="px-6 py-3 rounded-full bg-[#18181B] text-[#F5D103] text-xs font-bold cursor-pointer">{cms.t('global.common.back_home')}</button>
+          <button type="button" onClick={goToHome} className="px-6 py-3 rounded-full bg-[#18181B] text-[#F7D046] text-xs font-bold cursor-pointer">{cms.t('global.common.back_home')}</button>
         </div>
       </div>
     );

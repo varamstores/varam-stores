@@ -66,7 +66,7 @@ export const MobileBottomNav: React.FC = () => {
           <div className="relative">
             <ShoppingBag className="w-5 h-5 stroke-[1.8]" />
             {totalItems > 0 && (
-              <span className="absolute -top-1 -right-2.5 w-4 h-4 rounded-full bg-[#18181B] text-[#F5D103] text-[9px] font-bold flex items-center justify-center shadow-xs">{totalItems}</span>
+              <span className="absolute -top-1 -right-2.5 w-4 h-4 rounded-full bg-[#18181B] text-[#F7D046] text-[9px] font-bold flex items-center justify-center shadow-xs">{totalItems}</span>
             )}
           </div>
           <span className="text-[10px] mt-1 font-medium tracking-tight">{cms.t('global.mobile_nav.basket')}</span>

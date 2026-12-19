@@ -55,7 +55,7 @@ const OrderRow: React.FC<{ o: OrderSummary }> = ({ o }) => {
   const { goToAccount } = useNavigation();
   const slot = o.slot ? label(o.slot) : null;
   return (
-    <button type="button" onClick={() => goToAccount(`orders/${o.orderNumber}`)} className="w-full text-left p-4 rounded-2xl border border-stone-200 hover:border-[#F5D103] transition-colors cursor-pointer flex items-center gap-4">
+    <button type="button" onClick={() => goToAccount(`orders/${o.orderNumber}`)} className="w-full text-left p-4 rounded-2xl border border-stone-200 hover:border-[#F7D046] transition-colors cursor-pointer flex items-center gap-4">
       <div className="flex -space-x-2 shrink-0">
         {o.images.slice(0, 3).map((img, i) => <Picture key={i} image={img} alt="" className="w-10 h-10 rounded-lg object-cover border-2 border-white bg-stone-50" />)}
       </div>
@@ -107,7 +107,7 @@ export const OverviewTab: React.FC = () => {
       </div>
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
         {stats.map((s) => (
-          <button key={s.label} type="button" onClick={s.go} className="text-left p-4 rounded-2xl bg-white border border-stone-200 hover:border-[#F5D103] cursor-pointer">
+          <button key={s.label} type="button" onClick={s.go} className="text-left p-4 rounded-2xl bg-white border border-stone-200 hover:border-[#F7D046] cursor-pointer">
             <s.icon className="w-5 h-5 text-[#B45309] mb-2" />
             <span className="block text-xl font-extrabold text-[#18181B]">{s.value}</span>
             <span className="text-[11px] text-stone-500">{s.label}</span>
@@ -119,7 +119,7 @@ export const OverviewTab: React.FC = () => {
         {next ? <OrderRow o={next} /> : (
           <div className="flex items-center justify-between gap-3">
             <p className="text-sm text-stone-500">{cms.t('account.overview.no_active')}</p>
-            <button type="button" onClick={() => goToShop()} className="px-4 py-2 rounded-full bg-[#F5D103] text-[#18181B] text-xs font-bold cursor-pointer shrink-0">{cms.t('account.overview.shop_now')}</button>
+            <button type="button" onClick={() => goToShop()} className="px-4 py-2 rounded-full bg-[#F7D046] text-[#18181B] text-xs font-bold cursor-pointer shrink-0">{cms.t('account.overview.shop_now')}</button>
           </div>
         )}
       </div>
@@ -254,7 +254,7 @@ const OrderDetail: React.FC<{ orderNumber: string }> = ({ orderNumber }) => {
         <div className="flex flex-wrap gap-2 mt-5">
           {o.canReorder && (
             <button type="button" disabled={busy} onClick={() => void act(async () => { const v = await rpc<CartView>('reorder', { p_order_number: o.orderNumber }); void v; await refresh(); }, cms.t('account.orders.reordered'))}
-              className="px-5 py-2.5 rounded-full bg-[#F5D103] text-[#18181B] text-xs font-bold cursor-pointer disabled:opacity-50">{cms.t('account.orders.reorder')}</button>
+              className="px-5 py-2.5 rounded-full bg-[#F7D046] text-[#18181B] text-xs font-bold cursor-pointer disabled:opacity-50">{cms.t('account.orders.reorder')}</button>
           )}
           {o.status === 'delivered' && (
             <span className="inline-flex items-center gap-2">
@@ -317,7 +317,7 @@ export const AddressesTab: React.FC = () => {
       <label className="text-xs font-semibold text-[#18181B]">{cms.t('checkout.address.phone')}<input type="tel" autoComplete="tel" className={inputClass} value={draft.phone} onChange={(e) => setDraft({ ...draft, phone: e.target.value })} /></label>
       <label className="text-xs font-semibold text-[#18181B]">{cms.t('account.addresses.notes')}<input className={inputClass} value={draft.deliveryNotes} onChange={(e) => setDraft({ ...draft, deliveryNotes: e.target.value })} /></label>
       <div className="sm:col-span-2 flex gap-2">
-        <button type="submit" disabled={busy} className="px-5 py-2.5 rounded-full bg-[#18181B] text-[#F5D103] text-xs font-bold cursor-pointer disabled:opacity-60">{cms.t('checkout.address.save')}</button>
+        <button type="submit" disabled={busy} className="px-5 py-2.5 rounded-full bg-[#18181B] text-[#F7D046] text-xs font-bold cursor-pointer disabled:opacity-60">{cms.t('checkout.address.save')}</button>
         <button type="button" onClick={() => setEditing(null)} className="px-5 py-2.5 rounded-full border border-stone-300 text-xs font-bold cursor-pointer">{cms.t('checkout.address.cancel')}</button>
       </div>
     </form>
@@ -327,7 +327,7 @@ export const AddressesTab: React.FC = () => {
     <div className={panel}>
       <div className="flex items-center justify-between mb-4">
         <h1 className="font-serif-heading font-bold text-2xl text-[#18181B]">{cms.t('account.addresses.title')}</h1>
-        {editing === null && <button type="button" onClick={() => start()} className="px-4 py-2 rounded-full bg-[#F5D103] text-[#18181B] text-xs font-bold cursor-pointer">{cms.t('account.addresses.add')}</button>}
+        {editing === null && <button type="button" onClick={() => start()} className="px-4 py-2 rounded-full bg-[#F7D046] text-[#18181B] text-xs font-bold cursor-pointer">{cms.t('account.addresses.add')}</button>}
       </div>
       {editing === 'new' && <div className="mb-4">{form}</div>}
       {isLoading ? <p className="text-sm text-stone-500">{cms.t('global.common.loading')}</p>
@@ -360,7 +360,7 @@ export const AddressesTab: React.FC = () => {
 const Toggle: React.FC<{ label: string; checked: boolean; onChange: (v: boolean) => void }> = ({ label, checked, onChange }) => (
   <label className="flex items-center justify-between gap-3 py-2.5 text-sm text-stone-700 cursor-pointer">
     <span>{label}</span>
-    <input type="checkbox" role="switch" checked={checked} onChange={(e) => onChange(e.target.checked)} className="w-4 h-4 accent-[#F5D103]" />
+    <input type="checkbox" role="switch" checked={checked} onChange={(e) => onChange(e.target.checked)} className="w-4 h-4 accent-[#F7D046]" />
   </label>
 );
 
@@ -398,7 +398,7 @@ export const PreferencesTab: React.FC = () => {
           <legend className="text-xs font-bold uppercase tracking-wider text-stone-500 mb-2">{cms.t('account.preferences.subs')}</legend>
           {(['allow', 'dont_allow'] as const).map((v) => (
             <label key={v} className="flex items-center gap-2 text-sm mb-1.5 cursor-pointer">
-              <input type="radio" name="subs" checked={prefs.substitutionDefault === v} onChange={() => void save({ substitutionDefault: v })} className="accent-[#F5D103]" />
+              <input type="radio" name="subs" checked={prefs.substitutionDefault === v} onChange={() => void save({ substitutionDefault: v })} className="accent-[#F7D046]" />
               {v === 'allow' ? cms.t('account.preferences.subs_allow') : cms.t('account.preferences.subs_dont')}
             </label>
           ))}
@@ -407,7 +407,7 @@ export const PreferencesTab: React.FC = () => {
           <legend className="text-xs font-bold uppercase tracking-wider text-stone-500 mb-2">{cms.t('account.preferences.ripeness')}</legend>
           {(['ready', 'shelf_life'] as const).map((v) => (
             <label key={v} className="flex items-center gap-2 text-sm mb-1.5 cursor-pointer">
-              <input type="radio" name="ripeness" checked={prefs.ripeness === v} onChange={() => void save({ ripeness: v })} className="accent-[#F5D103]" />
+              <input type="radio" name="ripeness" checked={prefs.ripeness === v} onChange={() => void save({ ripeness: v })} className="accent-[#F7D046]" />
               {v === 'ready' ? cms.t('account.preferences.ripeness_ready') : cms.t('account.preferences.ripeness_shelf')}
             </label>
           ))}
@@ -463,7 +463,7 @@ export const ProfileTab: React.FC = () => {
           <label className="text-xs font-semibold text-[#18181B]">{cms.t('account.auth.email')}<input readOnly className={`${inputClass} bg-stone-50 text-stone-500`} value={profile.email} /></label>
         </div>
         <p className="text-[11px] text-stone-500 mt-2">{cms.t('account.profile.email_note')}</p>
-        <button type="submit" disabled={busy} className="mt-4 px-6 py-2.5 rounded-full bg-[#18181B] text-[#F5D103] text-xs font-bold cursor-pointer disabled:opacity-60">{cms.t('account.profile.save')}</button>
+        <button type="submit" disabled={busy} className="mt-4 px-6 py-2.5 rounded-full bg-[#18181B] text-[#F7D046] text-xs font-bold cursor-pointer disabled:opacity-60">{cms.t('account.profile.save')}</button>
       </form>
       <form className={panel} onSubmit={(e) => {
         e.preventDefault();

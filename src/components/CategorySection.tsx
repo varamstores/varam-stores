@@ -20,7 +20,7 @@ export const CategorySection: React.FC<CategorySectionProps> = ({ selectedCatego
       <div className="w-full px-4 sm:px-6 lg:px-8 xl:px-10 2xl:px-12 relative z-10">
         <div className="text-center mb-8 sm:mb-12 md:mb-14">
           <h2 className="font-serif-heading font-bold text-2xl sm:text-3xl md:text-4xl text-[#18181B] tracking-tight">
-            <InlineText text={cms.t('home.categories.title')} strongClass="text-[#EA580C] font-bold" />
+            <InlineText text={cms.t('home.categories.title')} strongClass="text-[#B45309] font-bold" />
           </h2>
         </div>
         <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-x-4 sm:gap-x-6 md:gap-x-8 gap-y-7 sm:gap-y-9 md:gap-y-10 items-start">

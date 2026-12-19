@@ -78,7 +78,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({ onCheckout }) => {
               <div className="p-5 sm:p-6 border-b border-[#E8ECE5] bg-[#F8FAFC]">
                 <div className="flex items-center justify-between mb-4">
                   <div className="flex items-center gap-2">
-                    <div className="w-8 h-8 rounded-full bg-[#18181B] text-[#F5D103] flex items-center justify-center shadow-xs">
+                    <div className="w-8 h-8 rounded-full bg-[#18181B] text-[#F7D046] flex items-center justify-center shadow-xs">
                       <ShoppingBag className="w-4 h-4" />
                     </div>
                     <h3 className="font-serif-heading text-xl font-bold text-[#18181B]">{cms.t('basket.drawer.title')}</h3>
@@ -121,7 +121,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({ onCheckout }) => {
                         initial={{ width: 0 }}
                         animate={{ width: `${progress}%` }}
                         transition={{ duration: 0.4, ease: 'easeOut' }}
-                        className="h-full bg-gradient-to-r from-[#18181B] to-[#F8BE17] rounded-full"
+                        className="h-full bg-gradient-to-r from-[#18181B] to-[#F7D046] rounded-full"
                       />
                     </div>
                   </div>
@@ -140,7 +140,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({ onCheckout }) => {
                     <button
                       type="button"
                       onClick={() => setIsCartOpen(false)}
-                      className="px-6 py-3 rounded-full bg-[#F5D103] text-[#18181B] text-sm font-bold hover:bg-[#E5A800] transition-all active:scale-95 cursor-pointer shadow-xs"
+                      className="px-6 py-3 rounded-full bg-[#F7D046] text-[#18181B] text-sm font-bold hover:bg-[#ECC024] transition-all active:scale-95 cursor-pointer shadow-xs"
                     >
                       {cms.t('basket.drawer.empty_button')}
                     </button>
@@ -193,7 +193,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({ onCheckout }) => {
                                   type="button"
                                   disabled={atMax || line?.purchasable === false}
                                   onClick={(e) => void updateQuantity(item.product.id, item.quantity + 1, e.currentTarget)}
-                                  className="w-6 h-6 rounded bg-[#18181B] text-[#F5D103] flex items-center justify-center active:scale-90 text-xs transition-transform cursor-pointer shadow-2xs disabled:opacity-40 disabled:cursor-not-allowed"
+                                  className="w-6 h-6 rounded bg-[#18181B] text-[#F7D046] flex items-center justify-center active:scale-90 text-xs transition-transform cursor-pointer shadow-2xs disabled:opacity-40 disabled:cursor-not-allowed"
                                   aria-label={cms.t('global.common.increase_aria')}
                                 >
                                   <Plus className="w-3 h-3" />
@@ -213,7 +213,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({ onCheckout }) => {
                                 type="checkbox"
                                 checked={item.substitutionAllowed}
                                 onChange={(e) => void setSubstitution(item.product.id, e.target.checked)}
-                                className="w-3.5 h-3.5 rounded accent-[#F5D103] cursor-pointer"
+                                className="w-3.5 h-3.5 rounded accent-[#F7D046] cursor-pointer"
                               />
                               <span>{cms.t('basket.drawer.substitute')}</span>
                             </label>
@@ -254,7 +254,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({ onCheckout }) => {
                         onChange={(e) => setPromoInput(e.target.value.toUpperCase())}
                         placeholder={cms.t('basket.drawer.promo_placeholder')}
                         aria-label={cms.t('basket.drawer.promo_placeholder')}
-                        className="flex-1 text-xs px-3.5 py-2.5 rounded-xl border border-stone-200 focus:outline-none focus:ring-1 focus:ring-[#F5D103] uppercase tracking-wider bg-white"
+                        className="flex-1 text-xs px-3.5 py-2.5 rounded-xl border border-stone-200 focus:outline-none focus:ring-1 focus:ring-[#F7D046] uppercase tracking-wider bg-white"
                       />
                       <button type="submit" disabled={isUpdating} className="px-4 py-2.5 rounded-xl bg-stone-900 text-white text-xs font-bold hover:bg-stone-800 transition-colors active:scale-95 cursor-pointer disabled:opacity-60">
                         {cms.t('basket.drawer.promo_apply')}
@@ -306,10 +306,10 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({ onCheckout }) => {
                       setIsCartOpen(false);
                       onCheckout();
                     }}
-                    className="w-full py-3.5 rounded-full bg-[#18181B] hover:bg-[#E5A800] active:scale-[0.98] text-white font-bold text-sm flex items-center justify-center gap-2 shadow-md transition-all group cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+                    className="w-full py-3.5 rounded-full bg-[#18181B] hover:bg-[#ECC024] active:scale-[0.98] text-white font-bold text-sm flex items-center justify-center gap-2 shadow-md transition-all group cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
                   >
                     <span>{cms.t('basket.drawer.checkout')}</span>
-                    <ArrowRight className="w-4 h-4 text-[#F8BE17] group-hover:translate-x-1 transition-transform" />
+                    <ArrowRight className="w-4 h-4 text-[#F7D046] group-hover:translate-x-1 transition-transform" />
                   </button>
                   <p className="text-[11px] text-center text-[#64748B]">{cms.t('basket.drawer.secure_note')}</p>
                 </div>

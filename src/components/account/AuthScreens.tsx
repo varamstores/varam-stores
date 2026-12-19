@@ -6,8 +6,8 @@ import { InlineText } from '../../cms/components';
 import { useErrorMessage } from '../../cms/hooks';
 import { useStorefrontConfig } from '../../lib/catalogue';
 
-export const inputClass = 'mt-1 w-full text-sm px-3 py-2.5 rounded-xl border border-stone-200 focus:outline-none focus:border-[#F5D103] focus:ring-2 focus:ring-[#F5D103]/20 bg-white';
-export const primaryButton = 'w-full py-3 rounded-full bg-[#18181B] text-[#F5D103] text-sm font-bold hover:bg-[#E5A800] hover:text-[#18181B] transition-colors cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed';
+export const inputClass = 'mt-1 w-full text-sm px-3 py-2.5 rounded-xl border border-stone-200 focus:outline-none focus:border-[#F7D046] focus:ring-2 focus:ring-[#F7D046]/20 bg-white';
+export const primaryButton = 'w-full py-3 rounded-full bg-[#18181B] text-[#F7D046] text-sm font-bold hover:bg-[#ECC024] hover:text-[#18181B] transition-colors cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed';
 
 const Card: React.FC<{ children: React.ReactNode }> = ({ children }) => (
   <div className="min-h-[70vh] bg-[#F8FAFC] py-10 sm:py-16 px-4 flex items-start justify-center">
@@ -133,15 +133,15 @@ export const AuthScreens: React.FC<{ initial?: 'sign-in' | 'sign-up' }> = ({ ini
         {signUp && (
           <div className="space-y-2.5">
             <label className="flex items-start gap-2.5 text-xs text-stone-700 cursor-pointer">
-              <input type="checkbox" required checked={terms} onChange={(e) => setTerms(e.target.checked)} className="mt-0.5 w-4 h-4 accent-[#F5D103]" />
+              <input type="checkbox" required checked={terms} onChange={(e) => setTerms(e.target.checked)} className="mt-0.5 w-4 h-4 accent-[#F7D046]" />
               <span><InlineText text={cms.t('account.auth.terms')} /></span>
             </label>
             <label className="flex items-start gap-2.5 text-xs text-stone-700 cursor-pointer">
-              <input type="checkbox" checked={mEmail} onChange={(e) => setMEmail(e.target.checked)} className="mt-0.5 w-4 h-4 accent-[#F5D103]" />
+              <input type="checkbox" checked={mEmail} onChange={(e) => setMEmail(e.target.checked)} className="mt-0.5 w-4 h-4 accent-[#F7D046]" />
               <span>{cms.t('account.auth.marketing_email')}</span>
             </label>
             <label className="flex items-start gap-2.5 text-xs text-stone-700 cursor-pointer">
-              <input type="checkbox" checked={mSms} onChange={(e) => setMSms(e.target.checked)} className="mt-0.5 w-4 h-4 accent-[#F5D103]" />
+              <input type="checkbox" checked={mSms} onChange={(e) => setMSms(e.target.checked)} className="mt-0.5 w-4 h-4 accent-[#F7D046]" />
               <span>{cms.t('account.auth.marketing_sms')}</span>
             </label>
           </div>
@@ -232,15 +232,15 @@ export const CompleteProfileScreen: React.FC = () => {
           </label>
         </div>
         <label className="flex items-start gap-2.5 text-xs text-stone-700 cursor-pointer">
-          <input type="checkbox" required checked={terms} onChange={(e) => setTerms(e.target.checked)} className="mt-0.5 w-4 h-4 accent-[#F5D103]" />
+          <input type="checkbox" required checked={terms} onChange={(e) => setTerms(e.target.checked)} className="mt-0.5 w-4 h-4 accent-[#F7D046]" />
           <span><InlineText text={cms.t('account.auth.terms')} /></span>
         </label>
         <label className="flex items-start gap-2.5 text-xs text-stone-700 cursor-pointer">
-          <input type="checkbox" checked={mEmail} onChange={(e) => setMEmail(e.target.checked)} className="mt-0.5 w-4 h-4 accent-[#F5D103]" />
+          <input type="checkbox" checked={mEmail} onChange={(e) => setMEmail(e.target.checked)} className="mt-0.5 w-4 h-4 accent-[#F7D046]" />
           <span>{cms.t('account.auth.marketing_email')}</span>
         </label>
         <label className="flex items-start gap-2.5 text-xs text-stone-700 cursor-pointer">
-          <input type="checkbox" checked={mSms} onChange={(e) => setMSms(e.target.checked)} className="mt-0.5 w-4 h-4 accent-[#F5D103]" />
+          <input type="checkbox" checked={mSms} onChange={(e) => setMSms(e.target.checked)} className="mt-0.5 w-4 h-4 accent-[#F7D046]" />
           <span>{cms.t('account.auth.marketing_sms')}</span>
         </label>
         <button type="submit" disabled={busy || !terms} className={primaryButton}>{cms.t('account.complete.button')}</button>

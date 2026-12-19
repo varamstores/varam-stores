@@ -47,11 +47,8 @@ const ALIASES: Record<string, string> = { picking: 'orders', deliveries: 'orders
 
 const Logo: React.FC = () => (
   <div className="flex items-center gap-2.5">
-    <div className="w-9 h-9 rounded-lg bg-[#F5D103] text-[#18181B] flex items-center justify-center font-extrabold">V</div>
-    <div className="leading-tight">
-      <div className="font-extrabold text-sm tracking-tight">Varam Foods</div>
-      <div className="text-[12px] text-[#F5D103] font-medium">Store portal</div>
-    </div>
+    <img src="/varam-logo-main.jpg" alt="Varam Foods" className="h-9 w-auto object-contain rounded-lg" />
+    <div className="text-[11px] text-[#F5D103] font-semibold">Store portal</div>
   </div>
 );
 

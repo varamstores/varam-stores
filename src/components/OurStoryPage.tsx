@@ -24,7 +24,7 @@ export const OurStoryPage: React.FC = () => {
   const sections: Record<string, React.ReactNode> = {
     hero: (
       <section className="relative w-full bg-[#F8FAFC] border-b border-stone-200 py-16 sm:py-24 lg:py-28 overflow-hidden">
-        <div className="absolute -top-24 -right-24 w-96 h-96 bg-[#F5D103]/20 rounded-full blur-3xl pointer-events-none" />
+        <div className="absolute -top-24 -right-24 w-96 h-96 bg-[#F7D046]/20 rounded-full blur-3xl pointer-events-none" />
         <div className="absolute -bottom-24 -left-24 w-96 h-96 bg-[#FEF08A]/40 rounded-full blur-3xl pointer-events-none" />
         <div className="w-full px-4 sm:px-6 lg:px-8 xl:px-10 2xl:px-12 relative z-10">
           <div className="max-w-4xl mx-auto text-center">
@@ -33,12 +33,12 @@ export const OurStoryPage: React.FC = () => {
               <span>{cms.t('story.hero.eyebrow')}</span>
             </div>
             <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-[#18181B] tracking-tight leading-[1.08] mb-6">
-              <InlineText text={cms.t('story.hero.title')} strongClass="font-extrabold underline decoration-[#F5D103] decoration-4 underline-offset-8" />
+              <InlineText text={cms.t('story.hero.title')} strongClass="font-extrabold underline decoration-[#F7D046] decoration-4 underline-offset-8" />
             </h1>
             <p className="text-base sm:text-xl text-stone-600 leading-relaxed font-normal max-w-2xl mx-auto mb-10">{cms.t('story.hero.text')}</p>
             <div className="flex flex-wrap items-center justify-center gap-4">
               {primary.label && (
-                <CmsA link={primary} className="btn-magnetic inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-[#F5D103] hover:bg-[#E5A800] text-[#18181B] text-sm font-bold shadow-sm transition-all cursor-pointer group">
+                <CmsA link={primary} className="btn-magnetic inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-[#F7D046] hover:bg-[#ECC024] text-[#18181B] text-sm font-bold shadow-sm transition-all cursor-pointer group">
                   <span>{primary.label}</span>
                   <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
                 </CmsA>
@@ -73,7 +73,7 @@ export const OurStoryPage: React.FC = () => {
                 <CmsImg k="story.genesis.image" className="w-full h-full object-cover group-hover:scale-103 transition-transform duration-700" />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent pointer-events-none" />
                 <div className="absolute bottom-6 left-6 right-6 text-white">
-                  <p className="text-xs font-bold uppercase tracking-widest text-[#F5D103] mb-1">{cms.t('story.genesis.image_eyebrow')}</p>
+                  <p className="text-xs font-bold uppercase tracking-widest text-[#F7D046] mb-1">{cms.t('story.genesis.image_eyebrow')}</p>
                   <p className="text-lg font-bold">{cms.t('story.genesis.image_caption')}</p>
                 </div>
               </div>
@@ -106,7 +106,7 @@ export const OurStoryPage: React.FC = () => {
       <section className="py-16 sm:py-20 bg-[#18181B] text-white relative overflow-hidden">
         <div className="w-full px-4 sm:px-6 lg:px-8 xl:px-10 2xl:px-12 relative z-10">
           <div className="text-center max-w-2xl mx-auto mb-10">
-            <span className="text-xs font-bold uppercase tracking-widest text-[#F5D103] block mb-2">{cms.t('story.film.eyebrow')}</span>
+            <span className="text-xs font-bold uppercase tracking-widest text-[#F7D046] block mb-2">{cms.t('story.film.eyebrow')}</span>
             <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight mb-4 text-white">{cms.t('story.film.title')}</h2>
             <p className="text-sm sm:text-base text-white/80 max-w-xl mx-auto">{cms.t('story.film.text')}</p>
           </div>
@@ -118,7 +118,7 @@ export const OurStoryPage: React.FC = () => {
             )}
             <div className="absolute inset-0 bg-black/40 flex items-center justify-center">
               <button type="button" onClick={() => setIsVideoModalOpen(true)} aria-label={cms.t('story.film.play_aria')}
-                className="w-20 h-20 rounded-full bg-[#F5D103] text-[#18181B] hover:bg-[#E5A800] flex items-center justify-center hover:scale-110 active:scale-95 transition-all shadow-2xl cursor-pointer group/btn">
+                className="w-20 h-20 rounded-full bg-[#F7D046] text-[#18181B] hover:bg-[#ECC024] flex items-center justify-center hover:scale-110 active:scale-95 transition-all shadow-2xl cursor-pointer group/btn">
                 <Play className="w-8 h-8 fill-current ml-1 group-hover/btn:scale-110 transition-transform" />
               </button>
             </div>
@@ -180,7 +180,7 @@ export const OurStoryPage: React.FC = () => {
             <p className="text-sm sm:text-base text-stone-600 leading-relaxed font-normal mb-8">{cms.t('story.promise.quote')}</p>
             <div className="flex flex-wrap items-center justify-center gap-3">
               {cms.link('story.promise.primary').label && (
-                <CmsA link={cms.link('story.promise.primary')} className="btn-magnetic px-8 py-3 rounded-full bg-[#F5D103] hover:bg-[#E5A800] text-[#18181B] text-xs font-bold transition-all shadow-md cursor-pointer flex items-center gap-2">
+                <CmsA link={cms.link('story.promise.primary')} className="btn-magnetic px-8 py-3 rounded-full bg-[#F7D046] hover:bg-[#ECC024] text-[#18181B] text-xs font-bold transition-all shadow-md cursor-pointer flex items-center gap-2">
                   <ShoppingBag className="w-4 h-4" /><span>{cms.link('story.promise.primary').label}</span>
                 </CmsA>
               )}

@@ -70,16 +70,16 @@ export const TrustSection: React.FC = () => {
             <div
               key={`${review.id}-${idx}`}
               aria-hidden={idx >= baseSet.length ? true : undefined}
-              className="w-[300px] xs:w-[340px] sm:w-[380px] md:w-[420px] shrink-0 bg-white rounded-3xl p-6 sm:p-7 border border-stone-200 shadow-2xs hover:shadow-md hover:border-[#F5D103] transition-all duration-300 flex flex-col justify-between group/card"
+              className="w-[300px] xs:w-[340px] sm:w-[380px] md:w-[420px] shrink-0 bg-white rounded-3xl p-6 sm:p-7 border border-stone-200 shadow-2xs hover:shadow-md hover:border-[#F7D046] transition-all duration-300 flex flex-col justify-between group/card"
             >
               <div>
                 <div className="flex items-center justify-between mb-4">
-                  <div className="flex items-center gap-1 text-[#F5D103]" aria-label={`${review.rating}/5`}>
+                  <div className="flex items-center gap-1 text-[#F7D046]" aria-label={`${review.rating}/5`}>
                     {Array.from({ length: review.rating }, (_, i) => (
-                      <Star key={i} className="w-4 h-4 fill-[#F5D103] text-[#B45309]" />
+                      <Star key={i} className="w-4 h-4 fill-[#F7D046] text-[#B45309]" />
                     ))}
                   </div>
-                  <Quote className="w-6 h-6 text-stone-200 group-hover/card:text-[#F5D103] transition-colors" />
+                  <Quote className="w-6 h-6 text-stone-200 group-hover/card:text-[#F7D046] transition-colors" />
                 </div>
                 <p className="text-sm sm:text-[15px] text-[#18181B] leading-relaxed font-normal mb-6">&ldquo;{review.body}&rdquo;</p>
               </div>
@@ -114,7 +114,7 @@ export const TrustSection: React.FC = () => {
           <div className="bg-[#F8FAFC] rounded-2xl border border-stone-200 p-4 sm:p-5 flex flex-wrap items-center justify-between gap-4 max-w-4xl mx-auto shadow-2xs">
             <div className="flex items-center gap-3">
               <div className="flex items-center text-[#18181B] bg-white border border-stone-200 px-3 py-1 rounded-lg font-bold text-sm shadow-2xs">
-                <Star className="w-4 h-4 fill-[#F5D103] text-[#B45309] mr-1.5" />
+                <Star className="w-4 h-4 fill-[#F7D046] text-[#B45309] mr-1.5" />
                 <span>{summary.average.toFixed(1)} / 5.0</span>
               </div>
               <span className="text-xs sm:text-sm text-stone-600 font-medium">
@@ -127,7 +127,7 @@ export const TrustSection: React.FC = () => {
                   <React.Fragment key={i}>
                     {i > 0 && <span className="text-stone-300">|</span>}
                     <span className="flex items-center gap-1.5">
-                      {i === 0 && <span className="w-2 h-2 rounded-full bg-[#F5D103] inline-block" />}
+                      {i === 0 && <span className="w-2 h-2 rounded-full bg-[#F7D046] inline-block" />}
                       {a.text}
                     </span>
                   </React.Fragment>

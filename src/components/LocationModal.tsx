@@ -88,12 +88,12 @@ export const LocationModal: React.FC<LocationModalProps> = ({ isOpen, onClose })
             placeholder={cms.t('basket.location.placeholder')}
             aria-invalid={!!error}
             aria-describedby={error ? 'postcode-error' : undefined}
-            className="flex-1 text-sm uppercase px-3 py-2 rounded-xl border border-stone-200 focus:outline-none focus:border-[#F5D103]"
+            className="flex-1 text-sm uppercase px-3 py-2 rounded-xl border border-stone-200 focus:outline-none focus:border-[#F7D046]"
           />
           <button
             type="submit"
             disabled={saving}
-            className="px-4 py-2 bg-[#F5D103] hover:bg-[#E5A800] text-[#18181B] text-xs font-bold rounded-xl transition-colors cursor-pointer active:scale-95 disabled:opacity-60"
+            className="px-4 py-2 bg-[#F7D046] hover:bg-[#ECC024] text-[#18181B] text-xs font-bold rounded-xl transition-colors cursor-pointer active:scale-95 disabled:opacity-60"
           >
             {cms.t('basket.location.submit')}
           </button>
@@ -118,7 +118,7 @@ export const LocationModal: React.FC<LocationModalProps> = ({ isOpen, onClose })
                     inputRef.current?.focus();
                   }}
                   className={`text-left p-2.5 rounded-xl border text-xs font-medium flex items-center justify-between transition-colors cursor-pointer active:scale-98 ${
-                    selected ? 'bg-amber-100 border-[#F5D103] text-[#18181B] font-bold' : 'border-stone-200 hover:bg-stone-50 text-[#18181B]'
+                    selected ? 'bg-amber-100 border-[#F7D046] text-[#18181B] font-bold' : 'border-stone-200 hover:bg-stone-50 text-[#18181B]'
                   }`}
                 >
                   <span>{a.label}</span>

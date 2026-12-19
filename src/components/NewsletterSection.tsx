@@ -27,7 +27,7 @@ export const NewsletterSection: React.FC = () => {
   };
 
   return (
-    <section className="py-12 sm:py-16 bg-[#F5D103] text-[#18181B] relative overflow-hidden">
+    <section className="py-12 sm:py-16 bg-[#F7D046] text-[#18181B] relative overflow-hidden">
       {/* Background botanical foliage ambiance */}
       <div className="absolute left-0 top-0 bottom-0 w-64 bg-gradient-to-r from-[#B45309]/40 to-transparent pointer-events-none" />
 
@@ -69,19 +69,19 @@ export const NewsletterSection: React.FC = () => {
                 <button
                   type="submit"
                   disabled={status === 'loading'}
-                  className="px-5 py-2.5 rounded-full bg-[#18181B] hover:bg-stone-800 text-[#F5D103] text-xs sm:text-sm font-extrabold flex items-center gap-1.5 transition-all flex-shrink-0 shadow-xs cursor-pointer active:scale-95"
+                  className="px-5 py-2.5 rounded-full bg-[#18181B] hover:bg-stone-800 text-[#F7D046] text-xs sm:text-sm font-extrabold flex items-center gap-1.5 transition-all flex-shrink-0 shadow-xs cursor-pointer active:scale-95"
                 >
                   {status === 'loading' ? (
                     <span>Subscribing...</span>
                   ) : status === 'success' ? (
                     <>
-                      <Check className="w-4 h-4 text-[#F5D103]" />
+                      <Check className="w-4 h-4 text-[#F7D046]" />
                       <span>Subscribed</span>
                     </>
                   ) : (
                     <>
                       <span>Subscribe</span>
-                      <ArrowRight className="w-3.5 h-3.5 text-[#F5D103]" />
+                      <ArrowRight className="w-3.5 h-3.5 text-[#F7D046]" />
                     </>
                   )}
                 </button>

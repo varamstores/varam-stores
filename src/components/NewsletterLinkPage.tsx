@@ -37,7 +37,7 @@ export const NewsletterLinkPage: React.FC<{ action: string | null }> = ({ action
         <h1 className="font-serif-heading font-bold text-3xl text-[#18181B] mb-2">{title}</h1>
         {text && <p className="text-sm text-[#737A72] mb-6">{text}</p>}
         {state !== 'working' && (
-          <button type="button" onClick={goToHome} className="px-6 py-3 rounded-full bg-[#18181B] text-[#F5D103] text-xs font-bold cursor-pointer">{cms.t('global.newsletter_links.home')}</button>
+          <button type="button" onClick={goToHome} className="px-6 py-3 rounded-full bg-[#18181B] text-[#F7D046] text-xs font-bold cursor-pointer">{cms.t('global.newsletter_links.home')}</button>
         )}
       </div>
     </div>

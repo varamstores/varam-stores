@@ -52,7 +52,7 @@ export const ProductQuickViewModal: React.FC<ProductQuickViewModalProps> = ({ pr
           <div className="md:w-1/2 relative bg-[#F8F9FA] overflow-hidden min-h-[260px] md:min-h-[420px] flex items-center justify-center border-b md:border-b-0 md:border-r border-stone-200">
             <Picture image={product.image} alt={product.name} className="w-full h-full object-cover hover:scale-105 transition-transform duration-500" />
             {product.badge && (
-              <span className="absolute top-4 left-4 text-xs font-black uppercase tracking-wider px-2.5 py-1 rounded-md bg-[#18181B] text-[#F5D103] shadow-md z-10">{product.badge}</span>
+              <span className="absolute top-4 left-4 text-xs font-black uppercase tracking-wider px-2.5 py-1 rounded-md bg-[#18181B] text-[#F7D046] shadow-md z-10">{product.badge}</span>
             )}
           </div>
 
@@ -114,7 +114,7 @@ export const ProductQuickViewModal: React.FC<ProductQuickViewModalProps> = ({ pr
                     setQty(qty + 1);
                     soundEffects.playQuantityChange(true);
                   }}
-                  className="w-8 h-8 rounded-lg bg-[#18181B] text-[#F5D103] flex items-center justify-center hover:bg-stone-800 transition-colors shadow-2xs cursor-pointer active:scale-90 disabled:opacity-40"
+                  className="w-8 h-8 rounded-lg bg-[#18181B] text-[#F7D046] flex items-center justify-center hover:bg-stone-800 transition-colors shadow-2xs cursor-pointer active:scale-90 disabled:opacity-40"
                   aria-label={cms.t('global.common.increase_aria')}
                 >
                   <Plus className="w-3.5 h-3.5" />
@@ -127,7 +127,7 @@ export const ProductQuickViewModal: React.FC<ProductQuickViewModalProps> = ({ pr
                   void addToCart(product, qty, e.currentTarget);
                   onClose();
                 }}
-                className="flex-1 py-3 px-4 rounded-xl bg-[#F5D103] hover:bg-[#E5A800] text-[#18181B] text-xs font-bold shadow-md transition-all active:scale-95 cursor-pointer flex items-center justify-center gap-2 disabled:bg-stone-200 disabled:text-stone-500 disabled:cursor-not-allowed"
+                className="flex-1 py-3 px-4 rounded-xl bg-[#F7D046] hover:bg-[#ECC024] text-[#18181B] text-xs font-bold shadow-md transition-all active:scale-95 cursor-pointer flex items-center justify-center gap-2 disabled:bg-stone-200 disabled:text-stone-500 disabled:cursor-not-allowed"
               >
                 <span>{soldOut ? cms.t('global.common.out_of_stock') : cms.t('basket.quick_view.add')}</span>
                 {!soldOut && <><span>•</span><span>{formatMoney({ amount: unitTotal, currency: product.price.currency })}</span></>}

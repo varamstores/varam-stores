@@ -13,17 +13,17 @@ export const AnnouncementBar: React.FC = () => {
   return (
     <aside
       aria-label={cms.t('global.announcement.aria')}
-      className="bg-[#F5D103] text-[#18181B] text-xs py-2 px-3 sm:px-6 lg:px-10 xl:px-12 border-b border-black/10"
+      className="bg-amber-50/90 text-[#18181B] text-xs py-2 px-3 sm:px-6 lg:px-10 xl:px-12 border-b border-amber-200/70"
     >
       <div className="w-full flex items-center justify-between gap-2">
         <div className="flex items-center gap-2 text-[#18181B] flex-1 justify-between sm:justify-start min-w-0">
           <div className="flex items-center gap-2 min-w-0">
-            <Leaf className="w-3.5 h-3.5 text-[#18181B] fill-[#18181B] shrink-0" />
+            <Leaf className="w-3.5 h-3.5 text-[#B45309] fill-[#F7D046] shrink-0" />
             <span className="text-[#18181B] font-semibold text-[10.5px] xs:text-[11px] sm:text-xs truncate">
               {cms.t('global.announcement.message').split('|').map((part, i) => (
                 <React.Fragment key={i}>
-                  {i > 0 && <span className="text-black/30 mx-1">|</span>}
-                  <InlineText text={part.trim()} strongClass="font-extrabold" />
+                  {i > 0 && <span className="text-amber-300 mx-1">|</span>}
+                  <InlineText text={part.trim()} strongClass="font-extrabold text-[#B45309]" />
                 </React.Fragment>
               ))}
             </span>
@@ -32,7 +32,7 @@ export const AnnouncementBar: React.FC = () => {
             <button
               type="button"
               onClick={() => void applyCoupon(code)}
-              className="hidden sm:inline-block px-2 py-0.5 rounded-md bg-[#18181B] text-[#F5D103] font-mono font-bold text-[11px] hover:bg-stone-800 hover:scale-105 transition-all shadow-2xs ml-1 cursor-pointer"
+              className="hidden sm:inline-block px-2 py-0.5 rounded-md bg-[#F7D046] text-[#18181B] border border-[#ECC024]/70 font-mono font-bold text-[11px] hover:bg-[#ECC024] hover:scale-105 transition-all shadow-2xs ml-1 cursor-pointer"
               title={cms.t('global.announcement.promo_code_title', { code })}
             >
               {code}
@@ -45,11 +45,11 @@ export const AnnouncementBar: React.FC = () => {
         </div>
 
         {links.length > 0 && (
-          <div className="hidden sm:flex items-center gap-4 sm:gap-6 text-[#18181B]/80 text-xs font-semibold">
+          <div className="hidden sm:flex items-center gap-4 sm:gap-6 text-slate-600 text-xs font-semibold">
             {links.map((l, i) => (
               <React.Fragment key={i}>
-                {i > 0 && <span className="w-1 h-1 rounded-full bg-black/20" />}
-                <CmsA link={l.href} className="hover:text-[#18181B] transition-colors">{l.label}</CmsA>
+                {i > 0 && <span className="w-1 h-1 rounded-full bg-amber-300" />}
+                <CmsA link={l.href} className="hover:text-[#B45309] transition-colors">{l.label}</CmsA>
               </React.Fragment>
             ))}
           </div>

@@ -3,15 +3,15 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme {
-  --color-brand-primary: #F5D103;
-  --color-brand-gold: #F5D103;
-  --color-brand-gold-light: #FDE047;
+  --color-brand-primary: #F7D046;
+  --color-brand-gold: #F7D046;
+  --color-brand-gold-light: #FDE68A;
   --color-brand-gold-dark: #B45309;
   --color-brand-sapphire: #B45309;
   --color-brand-navy: #18181B;
   --color-brand-forest: #18181B;
   --color-brand-botanical: #B45309;
-  --color-brand-citrus: #F5D103;
+  --color-brand-citrus: #F7D046;
   --color-brand-coral: #F4A45D;
   --color-brand-ivory: #F8FAFC;
   --color-brand-cream: #F8F9FA;
@@ -35,16 +35,16 @@
 }
 
 :root {
-  --primary: #F5D103;
-  --gold: #F5D103;
-  --gold-light: #FDE047;
+  --primary: #F7D046;
+  --gold: #F7D046;
+  --gold-light: #FDE68A;
   --gold-dark: #B45309;
   --sapphire: #B45309;
   --navy: #18181B;
   --coral: #F4A45D;
   --forest: #18181B;
   --botanical: #B45309;
-  --citrus: #F5D103;
+  --citrus: #F7D046;
   --ivory: #F8FAFC;
   --cream: #F8F9FA;
   --canvas: #FFFFFF;
@@ -178,7 +178,7 @@ b {
   left: 50%;
   width: 0;
   height: 2px;
-  background-color: #F5D103;
+  background-color: #F7D046;
   border-radius: 9999px;
   transition: width 0.3s cubic-bezier(0.25, 1, 0.5, 1), left 0.3s cubic-bezier(0.25, 1, 0.5, 1);
 }
@@ -196,8 +196,8 @@ b {
 
 .card-hover-elevate:hover {
   transform: translateY(-6px);
-  box-shadow: 0 18px 34px -10px rgba(24, 24, 27, 0.12), 0 6px 14px -6px rgba(245, 209, 3, 0.18);
-  border-color: rgba(245, 209, 3, 0.7);
+  box-shadow: 0 18px 34px -10px rgba(24, 24, 27, 0.12), 0 6px 14px -6px rgba(247, 208, 70, 0.22);
+  border-color: rgba(247, 208, 70, 0.75);
 }
 
 /* 3. Image Smooth Zoom on Card Hover */

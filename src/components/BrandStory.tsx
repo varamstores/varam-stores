@@ -31,8 +31,8 @@ export const BrandStory: React.FC = () => {
           <div className="relative z-10 w-full px-6 sm:px-12 lg:px-16 py-12 sm:py-16">
             <div className="max-w-2xl">
               <div className="inline-flex items-center gap-2 mb-4">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#F5D103]" />
-                <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#F5D103]">{cms.t('home.brand_story.eyebrow')}</span>
+                <span className="w-1.5 h-1.5 rounded-full bg-[#F7D046]" />
+                <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#F7D046]">{cms.t('home.brand_story.eyebrow')}</span>
               </div>
               <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-white tracking-tight leading-[1.15] mb-4">
                 {cms.t('home.brand_story.title')} <br />
@@ -53,7 +53,7 @@ export const BrandStory: React.FC = () => {
                 {button.label && (
                   <CmsA
                     link={button}
-                    className="btn-magnetic inline-flex items-center gap-2.5 px-6 py-3 rounded-full bg-[#F5D103] hover:bg-[#E5A800] text-[#18181B] text-xs sm:text-sm font-bold transition-all shadow-sm cursor-pointer"
+                    className="btn-magnetic inline-flex items-center gap-2.5 px-6 py-3 rounded-full bg-[#F7D046] hover:bg-[#ECC024] text-[#18181B] text-xs sm:text-sm font-bold transition-all shadow-sm cursor-pointer"
                   >
                     <span>{button.label}</span>
                     <ArrowRight className="w-4 h-4" />
@@ -87,7 +87,7 @@ export const BrandStory: React.FC = () => {
                   aria-label={isMuted ? cms.t('home.brand_story.unmute_aria') : cms.t('home.brand_story.mute_aria')}
                   title={isMuted ? cms.t('home.brand_story.unmute_aria') : cms.t('home.brand_story.mute_aria')}
                 >
-                  {isMuted ? <VolumeX className="w-3.5 h-3.5" /> : <Volume2 className="w-3.5 h-3.5 text-[#F5D103]" />}
+                  {isMuted ? <VolumeX className="w-3.5 h-3.5" /> : <Volume2 className="w-3.5 h-3.5 text-[#F7D046]" />}
                 </button>
               )}
             </div>

@@ -69,7 +69,7 @@ export const BrandsMegaMenu: React.FC<BrandsMegaMenuProps> = ({ isOpen, onClose,
                 <div className="flex flex-col md:flex-row md:items-center justify-between pb-4 mb-6 border-b border-stone-200 gap-4">
                   <div className="flex flex-wrap items-baseline gap-3">
                     <h3 className="font-serif-heading font-extrabold text-2xl text-[#18181B] tracking-tight">
-                      <InlineText text={cms.t('global.brands_menu.title')} strongClass="text-[#B45309] underline decoration-[#F5D103] decoration-wavy" />
+                      <InlineText text={cms.t('global.brands_menu.title')} strongClass="text-[#B45309] underline decoration-[#F7D046] decoration-wavy" />
                     </h3>
                     <span className="text-sm text-[#18181B]/80 font-semibold">{cms.t('global.brands_menu.subtitle', { count: brands.length })}</span>
                   </div>
@@ -82,7 +82,7 @@ export const BrandsMegaMenu: React.FC<BrandsMegaMenuProps> = ({ isOpen, onClose,
                         onChange={(e) => setFilterText(e.target.value)}
                         placeholder={cms.t('global.brands_menu.search_placeholder')}
                         aria-label={cms.t('global.brands_menu.search_placeholder')}
-                        className="w-full text-xs font-medium pl-8 pr-7 py-2 rounded-full border border-stone-200 bg-white text-[#18181B] placeholder-stone-400 focus:outline-none focus:ring-2 focus:ring-[#F5D103]/30 focus:border-[#F5D103] shadow-2xs transition-all"
+                        className="w-full text-xs font-medium pl-8 pr-7 py-2 rounded-full border border-stone-200 bg-white text-[#18181B] placeholder-stone-400 focus:outline-none focus:ring-2 focus:ring-[#F7D046]/30 focus:border-[#F7D046] shadow-2xs transition-all"
                       />
                       <Search className="w-3.5 h-3.5 text-[#18181B]/60 absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                       {filterText && (
@@ -102,7 +102,7 @@ export const BrandsMegaMenu: React.FC<BrandsMegaMenuProps> = ({ isOpen, onClose,
                         onViewAllBrands?.();
                         onClose();
                       }}
-                      className="text-xs font-bold text-[#18181B] bg-[#F5D103] hover:bg-[#E5A800] px-4 py-2 rounded-full flex items-center gap-1.5 cursor-pointer transition-colors shadow-2xs shrink-0"
+                      className="text-xs font-bold text-[#18181B] bg-[#F7D046] hover:bg-[#ECC024] px-4 py-2 rounded-full flex items-center gap-1.5 cursor-pointer transition-colors shadow-2xs shrink-0"
                     >
                       <span>{cms.t('global.brands_menu.view_all')}</span>
                       <ChevronRight className="w-3.5 h-3.5" />
@@ -119,7 +119,7 @@ export const BrandsMegaMenu: React.FC<BrandsMegaMenuProps> = ({ isOpen, onClose,
                   <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-x-8 gap-y-7">
                     {groups.map((group) => (
                       <div key={group.group} className="flex flex-col">
-                        <div className="flex items-center justify-between pb-2 mb-2.5 border-b-2 border-[#F5D103]">
+                        <div className="flex items-center justify-between pb-2 mb-2.5 border-b-2 border-[#F7D046]">
                           <span className="font-extrabold text-sm text-[#18181B] tracking-wider uppercase">{group.group}</span>
                           <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-amber-100 text-[#B45309]">{group.brands.length}</span>
                         </div>

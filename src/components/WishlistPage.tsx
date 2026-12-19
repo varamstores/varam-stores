@@ -51,7 +51,7 @@ export const WishlistPage: React.FC<WishlistPageProps> = ({ onQuickView }) => {
                   <span>{cms.t('wishlist.main.clear')}</span>
                 </button>
                 {available.length > 0 && (
-                  <button type="button" onClick={() => void handleAddAll()} className="px-6 py-2.5 rounded-full bg-[#F5D103] text-[#18181B] hover:bg-[#E5A800] text-xs font-bold transition-all cursor-pointer flex items-center gap-2 shadow-sm btn-magnetic">
+                  <button type="button" onClick={() => void handleAddAll()} className="px-6 py-2.5 rounded-full bg-[#F7D046] text-[#18181B] hover:bg-[#ECC024] text-xs font-bold transition-all cursor-pointer flex items-center gap-2 shadow-sm btn-magnetic">
                     <ShoppingCart className="w-4 h-4 text-[#18181B]" />
                     <span>{cms.t('wishlist.main.add_all', { count: available.length })}</span>
                   </button>
@@ -75,7 +75,7 @@ export const WishlistPage: React.FC<WishlistPageProps> = ({ onQuickView }) => {
             </div>
             <h2 className="font-serif-heading font-bold text-2xl text-[#18181B] mb-2">{cms.t('wishlist.main.empty_title')}</h2>
             <p className="text-xs sm:text-sm text-[#737A72] mb-6">{cms.t('wishlist.main.empty_text')}</p>
-            <button type="button" onClick={() => goToShop()} className="px-7 py-3 rounded-full bg-[#18181B] text-[#F5D103] text-xs font-bold hover:bg-[#E5A800] hover:text-[#18181B] transition-colors cursor-pointer shadow-sm btn-magnetic">
+            <button type="button" onClick={() => goToShop()} className="px-7 py-3 rounded-full bg-[#18181B] text-[#F7D046] text-xs font-bold hover:bg-[#ECC024] hover:text-[#18181B] transition-colors cursor-pointer shadow-sm btn-magnetic">
               {cms.t('wishlist.main.empty_button')}
             </button>
           </div>

@@ -15,7 +15,7 @@ export const PromotionalBanner: React.FC = () => {
   return (
     <section
       id="promotions"
-      className="w-full relative min-h-[520px] lg:min-h-[580px] flex items-center bg-[#F5D103] text-[#18181B] overflow-hidden"
+      className="w-full relative min-h-[520px] lg:min-h-[580px] flex items-center bg-[#F7D046] text-[#18181B] overflow-hidden"
     >
       {/* 1. Full-Bleed Panoramic Background Image */}
       <div className="absolute inset-0 w-full h-full pointer-events-none z-0">
@@ -36,7 +36,7 @@ export const PromotionalBanner: React.FC = () => {
           {/* Left Column: Offer Details */}
           <div className="lg:col-span-7 xl:col-span-8 flex flex-col items-start max-w-2xl">
             {/* Limited Time Badge */}
-            <div className="inline-flex items-center gap-2 text-[#F8BE17] text-xs font-bold tracking-[0.18em] uppercase mb-4">
+            <div className="inline-flex items-center gap-2 text-[#F7D046] text-xs font-bold tracking-[0.18em] uppercase mb-4">
               <Sparkles className="w-3.5 h-3.5" />
               <span>Limited Time Offer</span>
             </div>
@@ -44,14 +44,14 @@ export const PromotionalBanner: React.FC = () => {
             {/* Headline */}
             <h2 className="font-serif-heading text-4xl sm:text-6xl lg:text-[68px] font-bold tracking-tight text-white mb-5 leading-[1.08]">
               Get 20% OFF <br />
-              <span className="italic font-normal text-[#F8BE17] font-im-fell">
+              <span className="italic font-normal text-[#F7D046] font-im-fell">
                 Your First Order
               </span>
             </h2>
 
             <p className="text-stone-200 text-base sm:text-xl mb-8 max-w-xl font-normal leading-relaxed">
               Enjoy farm-to-table freshness delivered directly to your doorstep.
-              Enter promo code <strong className="text-[#F8BE17] font-semibold">FRESH20</strong> during checkout to claim your welcome reward.
+              Enter promo code <strong className="text-[#F7D046] font-semibold">FRESH20</strong> during checkout to claim your welcome reward.
             </p>
 
             {/* Promo Code Box and CTA */}
@@ -60,13 +60,13 @@ export const PromotionalBanner: React.FC = () => {
                 <span className="text-xs uppercase text-stone-300 font-semibold">
                   Code:
                 </span>
-                <span className="font-mono text-lg font-bold text-[#F8BE17] tracking-wider">
+                <span className="font-mono text-lg font-bold text-[#F7D046] tracking-wider">
                   FRESH20
                 </span>
                 <button
                   type="button"
                   onClick={handleApplyCoupon}
-                  className="ml-2 px-3 py-1.5 bg-white text-[#18181B] hover:bg-[#F8BE17] rounded-lg text-xs font-bold flex items-center gap-1.5 transition-all shadow-xs"
+                  className="ml-2 px-3 py-1.5 bg-white text-[#18181B] hover:bg-[#F7D046] rounded-lg text-xs font-bold flex items-center gap-1.5 transition-all shadow-xs"
                   title="Copy and apply discount to your basket"
                 >
                   {copied || appliedCoupon === 'FRESH20' ? (
@@ -85,7 +85,7 @@ export const PromotionalBanner: React.FC = () => {
 
               <a
                 href="#products"
-                className="inline-flex items-center gap-2 px-8 py-3.5 rounded-full bg-[#F5D103] text-[#18181B] font-bold text-sm hover:bg-white hover:shadow-lg transition-all shadow-md group"
+                className="inline-flex items-center gap-2 px-8 py-3.5 rounded-full bg-[#F7D046] text-[#18181B] font-bold text-sm hover:bg-white hover:shadow-lg transition-all shadow-md group"
               >
                 <span>Shop Now</span>
                 <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
@@ -94,7 +94,7 @@ export const PromotionalBanner: React.FC = () => {
 
             {/* Handwritten script annotation */}
             <div className="flex items-center gap-3">
-              <p className="font-script-accent text-3xl text-[#F8BE17] font-medium">
+              <p className="font-script-accent text-3xl text-[#F7D046] font-medium">
                 Healthy Choice, Happier You ✨
               </p>
             </div>
@@ -102,8 +102,8 @@ export const PromotionalBanner: React.FC = () => {
 
           {/* Right Column: Floating Circular Freshness Badge */}
           <div className="lg:col-span-5 xl:col-span-4 flex justify-end items-center">
-            <div className="w-24 h-24 sm:w-28 sm:h-28 rounded-full border-2 border-dashed border-[#F8BE17]/60 bg-[#18181B]/85 backdrop-blur-md flex flex-col items-center justify-center text-center p-3 text-white shadow-2xl">
-              <span className="text-[10px] uppercase tracking-widest text-[#F8BE17] font-extrabold">
+            <div className="w-24 h-24 sm:w-28 sm:h-28 rounded-full border-2 border-dashed border-[#F7D046]/60 bg-[#18181B]/85 backdrop-blur-md flex flex-col items-center justify-center text-center p-3 text-white shadow-2xl">
+              <span className="text-[10px] uppercase tracking-widest text-[#F7D046] font-extrabold">
                 100%
               </span>
               <span className="text-xs font-bold leading-tight tracking-wider">

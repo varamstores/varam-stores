@@ -101,7 +101,7 @@ export const Footer: React.FC = () => {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             <div className="lg:col-span-6 xl:col-span-7 flex flex-col items-start">
               <div className="inline-flex items-center gap-2 mb-2.5">
-                <span className="w-5 h-5 rounded-full bg-[#F5D103] flex items-center justify-center text-[#18181B]">
+                <span className="w-5 h-5 rounded-full bg-[#F7D046] flex items-center justify-center text-[#18181B]">
                   <Sprout className="w-3.5 h-3.5" />
                 </span>
                 <span className="text-[11px] font-extrabold uppercase tracking-[0.18em] text-[#18181B]">{cms.t('global.footer_newsletter.eyebrow')}</span>
@@ -115,7 +115,7 @@ export const Footer: React.FC = () => {
 
             <div className="lg:col-span-6 xl:col-span-5 flex flex-col items-start lg:items-end">
               <form onSubmit={handleSubscribe} className="w-full max-w-lg" noValidate>
-                <div className="flex items-center bg-stone-50 rounded-full p-1.5 border border-stone-200 shadow-sm focus-within:border-[#F5D103] focus-within:ring-2 focus-within:ring-[#F5D103]/20 transition-all">
+                <div className="flex items-center bg-stone-50 rounded-full p-1.5 border border-stone-200 shadow-sm focus-within:border-[#F7D046] focus-within:ring-2 focus-within:ring-[#F7D046]/20 transition-all">
                   <input
                     type="email"
                     autoComplete="email"
@@ -128,7 +128,7 @@ export const Footer: React.FC = () => {
                   <button
                     type="submit"
                     disabled={isSending}
-                    className="inline-flex items-center gap-1.5 px-6 py-2.5 rounded-full bg-[#F5D103] hover:bg-[#E5A800] text-[#18181B] text-xs sm:text-sm font-extrabold transition-all shadow-xs shrink-0 cursor-pointer group btn-magnetic disabled:opacity-60"
+                    className="inline-flex items-center gap-1.5 px-6 py-2.5 rounded-full bg-[#F7D046] hover:bg-[#ECC024] text-[#18181B] text-xs sm:text-sm font-extrabold transition-all shadow-xs shrink-0 cursor-pointer group btn-magnetic disabled:opacity-60"
                   >
                     <span>{isSubscribed ? cms.t('global.footer_newsletter.button_done') : cms.t('global.footer_newsletter.button')}</span>
                     <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
@@ -158,7 +158,11 @@ export const Footer: React.FC = () => {
               aria-label={cms.t('global.brand.home_aria')}
             >
               <div className="overflow-hidden rounded-xl border border-stone-200/80 shadow-xs hover:shadow-md transition-all duration-300 max-w-[260px] sm:max-w-[280px] bg-white">
-                <CmsImg k="global.footer_main.logo" className="w-full h-auto object-contain group-hover:scale-105 transition-transform duration-300" />
+                <img
+                  src="/varam-logo-main.jpg"
+                  alt="Varam Foods"
+                  className="w-full h-auto object-contain rounded-xl group-hover:scale-105 transition-transform duration-300"
+                />
               </div>
             </a>
             <p className="text-xs text-stone-600 leading-relaxed mb-4 max-w-sm">
@@ -174,7 +178,7 @@ export const Footer: React.FC = () => {
                     href={s.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="w-8 h-8 rounded-full bg-stone-100 hover:bg-[#F5D103] hover:text-[#18181B] flex items-center justify-center border border-stone-200/60 shadow-2xs transition-colors"
+                    className="w-8 h-8 rounded-full bg-stone-100 hover:bg-[#F7D046] hover:text-[#18181B] flex items-center justify-center border border-stone-200/60 shadow-2xs transition-colors"
                     aria-label={s.label}
                   >
                     <CmsIcon name={s.icon} className="w-3.5 h-3.5" />

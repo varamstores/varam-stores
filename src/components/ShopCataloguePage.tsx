@@ -170,14 +170,14 @@ export const ShopCataloguePage: React.FC<ShopCataloguePageProps> = ({ onQuickVie
       <div className="space-y-2">
         {brandOptions.length > 8 && (
           <input value={brandQ} onChange={(e) => setBrandQ(e.target.value)} placeholder={cms.t('shop.filters.brand_search')} aria-label={cms.t('shop.filters.brand_search')}
-            className="w-full h-9 px-3 rounded-lg border border-stone-300 text-xs focus:outline-none focus:ring-2 focus:ring-[#F5D103]" />
+            className="w-full h-9 px-3 rounded-lg border border-stone-300 text-xs focus:outline-none focus:ring-2 focus:ring-[#F7D046]" />
         )}
         <div className="space-y-1">
           {shown.map((brand) => {
             const isSelected = selectedBrands.includes(brand.slug);
             return (
               <label key={brand.slug} className={`flex items-center gap-2.5 px-1 py-1 rounded-md cursor-pointer ${text} font-medium text-[#18181B] hover:bg-stone-50`}>
-                <input type="checkbox" checked={isSelected} onChange={() => toggleBrand(brand.slug)} className="w-4 h-4 rounded border-stone-300 cursor-pointer accent-[#F5D103]" />
+                <input type="checkbox" checked={isSelected} onChange={() => toggleBrand(brand.slug)} className="w-4 h-4 rounded border-stone-300 cursor-pointer accent-[#F7D046]" />
                 <span className="flex-1 truncate">{brand.name}</span>
                 <span className="text-[11px] text-stone-400 tabular-nums">{brand.count}</span>
               </label>
@@ -205,7 +205,7 @@ export const ShopCataloguePage: React.FC<ShopCataloguePageProps> = ({ onQuickVie
         const v = Number(e.target.value);
         setMaxPrice(v >= priceCeiling ? null : v);
       }}
-      className="w-full accent-[#F5D103] cursor-pointer"
+      className="w-full accent-[#F7D046] cursor-pointer"
       aria-label={cms.t('shop.filters.price_aria')}
     />
   );
@@ -221,14 +221,14 @@ export const ShopCataloguePage: React.FC<ShopCataloguePageProps> = ({ onQuickVie
           <span className="block text-[11px] font-semibold text-stone-500 mb-1">{cms.t(kind === 'min' ? 'shop.filters.price_from_label' : 'shop.filters.price_to_label')}</span>
           <input key={`${kind}-${kind === 'min' ? minPrice : maxPrice}`} inputMode="decimal" defaultValue={(kind === 'min' ? minPrice : maxPrice) ?? ''}
             onBlur={(e) => commitPrice(kind, e.target.value)} onKeyDown={(e) => { if (e.key === 'Enter') commitPrice(kind, (e.target as HTMLInputElement).value); }}
-            className="w-full h-9 px-2.5 rounded-lg border border-stone-300 text-xs tabular-nums focus:outline-none focus:ring-2 focus:ring-[#F5D103]" />
+            className="w-full h-9 px-2.5 rounded-lg border border-stone-300 text-xs tabular-nums focus:outline-none focus:ring-2 focus:ring-[#F7D046]" />
         </label>
       ))}
     </div>
   );
   const stockToggle = (variant: 'desktop' | 'mobile') => (
     <label className={`flex items-center gap-2.5 cursor-pointer ${variant === 'desktop' ? 'text-xs' : 'text-xs gap-3'} font-medium text-[#18181B]`}>
-      <input type="checkbox" checked={inStock} onChange={(e) => setInStock(e.target.checked)} className="w-4 h-4 rounded border-stone-300 cursor-pointer accent-[#F5D103]" />
+      <input type="checkbox" checked={inStock} onChange={(e) => setInStock(e.target.checked)} className="w-4 h-4 rounded border-stone-300 cursor-pointer accent-[#F7D046]" />
       <span>{cms.t('shop.filters.in_stock')}{facets?.inStockCount != null ? ` (${facets.inStockCount})` : ''}</span>
     </label>
   );
@@ -259,7 +259,7 @@ export const ShopCataloguePage: React.FC<ShopCataloguePageProps> = ({ onQuickVie
                   type="button"
                   onClick={() => setSelectedCategory(cat.slug)}
                   aria-pressed={isSelected}
-                  className={`w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-semibold transition-colors cursor-pointer ${isSelected ? 'bg-[#F5D103] text-[#18181B] font-bold shadow-2xs' : 'text-[#18181B] hover:bg-amber-100'}`}
+                  className={`w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-semibold transition-colors cursor-pointer ${isSelected ? 'bg-[#F7D046] text-[#18181B] font-bold shadow-2xs' : 'text-[#18181B] hover:bg-amber-100'}`}
                 >
                   <span>{cat.name}</span>
                   <span className={`text-[11px] ${isSelected ? 'text-[#18181B]/75' : 'text-stone-400'}`}>{cat.productCount}</span>
@@ -285,11 +285,11 @@ export const ShopCataloguePage: React.FC<ShopCataloguePageProps> = ({ onQuickVie
           <h4 className="text-xs font-extrabold text-[#18181B] uppercase tracking-wider mb-3">{cms.t('shop.filters.dietary_title')}</h4>
           <div className="space-y-2.5">
             <label className="flex items-center gap-2.5 cursor-pointer text-xs font-medium text-[#18181B]">
-              <input type="checkbox" checked={filterOrganic} onChange={(e) => setFilterOrganic(e.target.checked)} className="w-4 h-4 rounded border-stone-300 cursor-pointer accent-[#F5D103]" />
+              <input type="checkbox" checked={filterOrganic} onChange={(e) => setFilterOrganic(e.target.checked)} className="w-4 h-4 rounded border-stone-300 cursor-pointer accent-[#F7D046]" />
               <span>{cms.t('shop.filters.organic')}{facets ? ` (${facets.organicCount})` : ''}</span>
             </label>
             <label className="flex items-center gap-2.5 cursor-pointer text-xs font-medium text-[#18181B]">
-              <input type="checkbox" checked={filterOnSale} onChange={(e) => setFilterOnSale(e.target.checked)} className="w-4 h-4 rounded border-stone-300 cursor-pointer accent-[#F5D103]" />
+              <input type="checkbox" checked={filterOnSale} onChange={(e) => setFilterOnSale(e.target.checked)} className="w-4 h-4 rounded border-stone-300 cursor-pointer accent-[#F7D046]" />
               <span>{cms.t('shop.filters.on_sale')}{facets ? ` (${facets.onSaleCount})` : ''}</span>
             </label>
           </div>
@@ -369,7 +369,7 @@ export const ShopCataloguePage: React.FC<ShopCataloguePageProps> = ({ onQuickVie
                       type="button"
                       onClick={() => setSelectedCategory(cat.slug)}
                       aria-pressed={isSelected}
-                      className={`px-3.5 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap transition-all cursor-pointer ${isSelected ? 'bg-[#F5D103] text-[#18181B] shadow-xs' : 'bg-white text-[#18181B] border border-stone-200 hover:bg-stone-50'}`}
+                      className={`px-3.5 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap transition-all cursor-pointer ${isSelected ? 'bg-[#F7D046] text-[#18181B] shadow-xs' : 'bg-white text-[#18181B] border border-stone-200 hover:bg-stone-50'}`}
                     >
                       {cat.slug === 'all' ? cms.t('shop.header.all_tab', { count: cat.productCount }) : cms.t('shop.header.category_tab', { name: cat.name, count: cat.productCount })}
                     </button>
@@ -386,7 +386,7 @@ export const ShopCataloguePage: React.FC<ShopCataloguePageProps> = ({ onQuickVie
                   onChange={(e) => setSearchDraft(e.target.value)}
                   placeholder={cms.t('shop.toolbar.search_placeholder')}
                   aria-label={cms.t('shop.toolbar.search_placeholder')}
-                  className="w-full pl-9 pr-8 py-2 text-xs sm:text-sm rounded-xl bg-stone-50 border border-stone-200 text-[#18181B] placeholder-stone-400 focus:outline-none focus:ring-2 focus:ring-[#F5D103]/20 focus:border-[#F5D103] [&::-webkit-search-cancel-button]:hidden"
+                  className="w-full pl-9 pr-8 py-2 text-xs sm:text-sm rounded-xl bg-stone-50 border border-stone-200 text-[#18181B] placeholder-stone-400 focus:outline-none focus:ring-2 focus:ring-[#F7D046]/20 focus:border-[#F7D046] [&::-webkit-search-cancel-button]:hidden"
                 />
                 <Search className="w-4 h-4 text-stone-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
                 {searchDraft && (
@@ -403,7 +403,7 @@ export const ShopCataloguePage: React.FC<ShopCataloguePageProps> = ({ onQuickVie
                 >
                   <SlidersHorizontal className="w-3.5 h-3.5 text-[#18181B]" />
                   <span>{cms.t('shop.filters.mobile_button')}</span>
-                  {activeFiltersCount > 0 && <span className="w-4 h-4 rounded-full bg-[#F5D103] text-[#18181B] text-[10px] font-bold flex items-center justify-center">{activeFiltersCount}</span>}
+                  {activeFiltersCount > 0 && <span className="w-4 h-4 rounded-full bg-[#F7D046] text-[#18181B] text-[10px] font-bold flex items-center justify-center">{activeFiltersCount}</span>}
                 </button>
                 <div className="flex items-center gap-2">
                   <span className="hidden sm:inline text-xs text-stone-500 font-medium">{cms.t('shop.toolbar.sort_label')}</span>
@@ -411,7 +411,7 @@ export const ShopCataloguePage: React.FC<ShopCataloguePageProps> = ({ onQuickVie
                     <select
                       value={sortOption}
                       onChange={(e) => setSortOption(e.target.value as ProductSort)}
-                      className="appearance-none bg-stone-50 text-[#18181B] text-xs font-bold pl-3 pr-8 py-2 rounded-xl border border-stone-200 focus:outline-none focus:ring-2 focus:ring-[#F5D103]/20 cursor-pointer"
+                      className="appearance-none bg-stone-50 text-[#18181B] text-xs font-bold pl-3 pr-8 py-2 rounded-xl border border-stone-200 focus:outline-none focus:ring-2 focus:ring-[#F7D046]/20 cursor-pointer"
                       aria-label={cms.t('shop.toolbar.sort_aria')}
                     >
                       {(Object.keys(SORT_KEYS) as ProductSort[]).map((s) => <option key={s} value={s}>{cms.t(SORT_KEYS[s])}</option>)}
@@ -431,7 +431,7 @@ export const ShopCataloguePage: React.FC<ShopCataloguePageProps> = ({ onQuickVie
                       title={`${cols} columns`}
                       className={`w-7 h-7 rounded-lg text-xs font-bold transition-all cursor-pointer flex items-center justify-center ${
                         gridCols === cols
-                          ? 'bg-[#F5D103] text-[#18181B] shadow-2xs'
+                          ? 'bg-[#F7D046] text-[#18181B] shadow-2xs'
                           : 'text-stone-500 hover:text-[#18181B] hover:bg-white'
                       }`}
                     >
@@ -476,7 +476,7 @@ export const ShopCataloguePage: React.FC<ShopCataloguePageProps> = ({ onQuickVie
               <div className="bg-white rounded-3xl border border-stone-200/80 p-8 sm:p-14 text-center max-w-lg mx-auto shadow-xs">
                 <h3 className="font-serif-heading font-bold text-2xl text-[#18181B] mb-2">{cms.t('global.common.load_failed_title')}</h3>
                 <p className="text-xs sm:text-sm text-stone-500 mb-6">{cms.t('global.common.load_failed_body')}</p>
-                <button type="button" onClick={() => void query.refetch()} className="px-6 py-2.5 rounded-full bg-[#F5D103] hover:bg-[#E5A800] text-[#18181B] text-xs font-bold cursor-pointer">{cms.t('global.common.try_again')}</button>
+                <button type="button" onClick={() => void query.refetch()} className="px-6 py-2.5 rounded-full bg-[#F7D046] hover:bg-[#ECC024] text-[#18181B] text-xs font-bold cursor-pointer">{cms.t('global.common.try_again')}</button>
               </div>
             ) : products.length === 0 ? (
               <div className="bg-white rounded-3xl border border-stone-200/80 p-8 sm:p-14 text-center max-w-lg mx-auto shadow-xs">
@@ -486,7 +486,7 @@ export const ShopCataloguePage: React.FC<ShopCataloguePageProps> = ({ onQuickVie
                 <h3 className="font-serif-heading font-bold text-2xl text-[#18181B] mb-2">{cms.t('shop.results.empty_title')}</h3>
                 <p className="text-xs sm:text-sm text-stone-500 mb-6">{cms.t('shop.results.empty_text')}</p>
                 <div className="flex flex-wrap items-center justify-center gap-3">
-                  <button type="button" onClick={reset} className="px-6 py-2.5 rounded-full bg-[#F5D103] text-[#18181B] text-xs font-bold hover:bg-[#E5A800] transition-colors cursor-pointer">{cms.t('shop.results.empty_reset')}</button>
+                  <button type="button" onClick={reset} className="px-6 py-2.5 rounded-full bg-[#F7D046] text-[#18181B] text-xs font-bold hover:bg-[#ECC024] transition-colors cursor-pointer">{cms.t('shop.results.empty_reset')}</button>
                   <button type="button" onClick={() => setSelectedCategory('all')} className="px-6 py-2.5 rounded-full bg-stone-100 text-[#18181B] text-xs font-bold hover:bg-stone-200 transition-colors cursor-pointer">{cms.t('shop.results.empty_browse')}</button>
                 </div>
               </div>
@@ -560,7 +560,7 @@ export const ShopCataloguePage: React.FC<ShopCataloguePageProps> = ({ onQuickVie
                         key={cat.slug}
                         type="button"
                         onClick={() => setSelectedCategory(cat.slug)}
-                        className={`px-3 py-1.5 rounded-full text-xs font-semibold cursor-pointer ${selectedCategory === cat.slug ? 'bg-[#F5D103] text-[#18181B] font-bold' : 'bg-stone-100 text-[#18181B]'}`}
+                        className={`px-3 py-1.5 rounded-full text-xs font-semibold cursor-pointer ${selectedCategory === cat.slug ? 'bg-[#F7D046] text-[#18181B] font-bold' : 'bg-stone-100 text-[#18181B]'}`}
                       >
                         {cat.name}
                       </button>
@@ -579,11 +579,11 @@ export const ShopCataloguePage: React.FC<ShopCataloguePageProps> = ({ onQuickVie
                 <div className="pt-4 border-t border-stone-100 space-y-3">
                   <h4 className="text-xs font-extrabold text-[#18181B] uppercase tracking-wider mb-2">{cms.t('shop.filters.dietary_title')}</h4>
                   <label className="flex items-center gap-3 text-xs font-medium text-[#18181B]">
-                    <input type="checkbox" checked={filterOrganic} onChange={(e) => setFilterOrganic(e.target.checked)} className="w-4 h-4 rounded accent-[#F5D103]" />
+                    <input type="checkbox" checked={filterOrganic} onChange={(e) => setFilterOrganic(e.target.checked)} className="w-4 h-4 rounded accent-[#F7D046]" />
                     <span>{cms.t('shop.filters.organic')}</span>
                   </label>
                   <label className="flex items-center gap-3 text-xs font-medium text-[#18181B]">
-                    <input type="checkbox" checked={filterOnSale} onChange={(e) => setFilterOnSale(e.target.checked)} className="w-4 h-4 rounded accent-[#F5D103]" />
+                    <input type="checkbox" checked={filterOnSale} onChange={(e) => setFilterOnSale(e.target.checked)} className="w-4 h-4 rounded accent-[#F7D046]" />
                     <span>{cms.t('shop.filters.on_sale')}</span>
                   </label>
                 </div>
@@ -602,7 +602,7 @@ export const ShopCataloguePage: React.FC<ShopCataloguePageProps> = ({ onQuickVie
               </div>
               <div className="p-4 border-t border-stone-100 bg-stone-50 flex items-center gap-3">
                 <button type="button" onClick={reset} className="flex-1 py-3 rounded-xl border border-stone-300 text-xs font-bold text-[#18181B] hover:bg-stone-100 cursor-pointer text-center">{cms.t('shop.filters.mobile_reset')}</button>
-                <button type="button" onClick={() => setIsMobileFilterOpen(false)} className="flex-[2] py-3 rounded-xl bg-[#F5D103] text-[#18181B] text-xs font-bold shadow-md hover:bg-[#E5A800] cursor-pointer text-center">
+                <button type="button" onClick={() => setIsMobileFilterOpen(false)} className="flex-[2] py-3 rounded-xl bg-[#F7D046] text-[#18181B] text-xs font-bold shadow-md hover:bg-[#ECC024] cursor-pointer text-center">
                   {cms.t('shop.filters.mobile_show', { count: total })}
                 </button>
               </div>

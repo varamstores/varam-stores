@@ -22,7 +22,7 @@ export const FarmFreshBanner: React.FC = () => {
               {button.label && (
                 <CmsA
                   link={button}
-                  className="btn-magnetic inline-flex items-center gap-3 px-8 py-3.5 rounded-full bg-[#F5D103] text-[#18181B] text-sm font-bold hover:bg-[#E5A800] shadow-md group cursor-pointer"
+                  className="btn-magnetic inline-flex items-center gap-3 px-8 py-3.5 rounded-full bg-[#F7D046] text-[#18181B] text-sm font-bold hover:bg-[#ECC024] shadow-md group cursor-pointer"
                 >
                   <span>{button.label}</span>
                   <ArrowRight className="w-4 h-4 text-[#18181B] group-hover:translate-x-1.5 transition-transform" />
@@ -33,7 +33,7 @@ export const FarmFreshBanner: React.FC = () => {
               <div className="relative w-full max-w-lg aspect-[16/10] rounded-2xl overflow-hidden shadow-lg border border-stone-200/50 group">
                 <CmsImg k="home.farm_banner.image" className="gsap-farm-img img-zoom-hover w-full h-full object-cover object-center will-change-transform" />
                 {(stampTop || stampBottom) && (
-                  <div className="absolute top-4 right-4 w-20 h-20 rounded-full bg-[#F5D103] text-[#18181B] flex flex-col items-center justify-center text-center p-2 shadow-xl border-2 border-white hover:scale-105 transition-transform">
+                  <div className="absolute top-4 right-4 w-20 h-20 rounded-full bg-[#F7D046] text-[#18181B] flex flex-col items-center justify-center text-center p-2 shadow-xl border-2 border-white hover:scale-105 transition-transform">
                     <Leaf className="w-4 h-4 fill-current mb-0.5" />
                     <span className="text-[10px] font-extrabold uppercase leading-none">{stampTop}</span>
                     <span className="text-xs font-bold leading-tight">{stampBottom}</span>
